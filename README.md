@@ -25,7 +25,8 @@ A lightweight, self-contained 3D modeling and viewing workspace combining:
 ├── showcase/                   # Web showcase gallery
 ├── library.json                # MiniBlender model library index
 ├── mini-blender-config.json    # MiniBlender configuration
-└── README.md                   # This documentation & One-Click AI Setup Prompt
+├── AGENTS.md                   # Universal AI agent entry-point & 50-yr sculptor rules
+└── README.md                   # This documentation & Master AI Setup Prompt
 ```
 
 ---
@@ -120,7 +121,7 @@ You are setting up and operating the **MiniBlender + Sculta 3D Studio** reposito
    - If already inside, run `git pull origin main`.
 
 2. **Load Agent Instructions**:
-   - Immediately read `.agents/README.md`, `.agents/workflows/setup.md`, and `.agents/skills/sculta-quickref/SKILL.md` so you know every exact shortcut path, build flag, and modeling rule in this workspace.
+   - Immediately read `AGENTS.md`, `.agents/RULES.md`, `.agents/README.md`, `.agents/workflows/setup.md`, and `.agents/skills/sculta-quickref/SKILL.md` so you adopt the 50-year master 3D modeler visual-spatial rules and know every exact shortcut path, build flag, and modeling rule in this workspace.
 
 3. **Environment & Rust/Cargo Check**:
    - Check `rustc --version` and `cargo --version`.

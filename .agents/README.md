@@ -61,6 +61,7 @@ cargo build --release
 ---
 
 ## Sub-Guides
+- **Master 3D Modeler Vision Rules (READ FIRST)**: `.agents/RULES.md`
 - Setup & Rust/GitHub Actions check: `.agents/workflows/setup.md`
 - Creating a new 3D model from an image: `.agents/workflows/create-model.md`
 - Sculta primitives, modifiers & CLI flags: `.agents/skills/sculta-quickref/SKILL.md`
