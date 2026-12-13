@@ -10,6 +10,7 @@ A lightweight, self-contained 3D modeling and viewing workspace combining:
 
 ```text
 .
+├── .agents/                    # AI Agent guides, workflows & Sculta quickref shortcuts
 ├── mini-blender/               # Rust MiniBlender desktop application source
 ├── working-area/
 │   ├── forma/                  # Upgraded Sculta CAD/CSG engine (Rust workspace)
@@ -100,22 +101,43 @@ This project builds openly and respectfully on the work of the open-source commu
 
 ---
 
-## One-Click AI Agent Setup Prompt
+## Master AI Agent Setup & Onboarding Prompt
 
-Copy and paste the prompt below into any AI coding agent (Antigravity, Claude Code, Cursor, Codex, etc.) on a fresh machine to clone, check prerequisites, build **MiniBlender** and **Sculta**, and start generating models:
+Copy and paste this **Master Prompt** into any AI coding agent (Antigravity, Claude Code, Cursor, Codex, etc.) on a fresh machine. The agent will autonomously clone, configure, build, verify, and guide you with zero unnecessary questions:
 
 ```text
-Clone https://github.com/usernamezain/3d-from-ai.git (or pull the latest changes if already inside it) and set up both MiniBlender and Sculta on my system:
+You are setting up and operating the **MiniBlender + Sculta 3D Studio** repository (`https://github.com/usernamezain/3d-from-ai.git`). Execute everything autonomously without asking unnecessary questions:
 
-1. Check if Rust and Cargo are already installed (`rustc --version` and `cargo --version`).
-2. If Rust/Cargo is NOT installed, STOP and ask for my permission before installing anything. Clearly tell me that installing the Rust toolchain (`rustup`) plus compiling MiniBlender and Sculta will require approximately 2.0–2.5 GB of free disk space (toolchain + Cargo build artifacts) and at least 4 GB of RAM. Only proceed with installation after I approve.
-3. Once Rust/Cargo is ready:
-   - Build Sculta CLI in release mode inside `working-area/forma`:
-     - On Windows (if `stable-x86_64-pc-windows-gnullvm` is installed, use `cargo +stable-x86_64-pc-windows-gnullvm build --release -p sculta-cli`; otherwise `cargo build --release -p sculta-cli`).
-   - Build MiniBlender in release mode inside `mini-blender`:
-     - Run `cargo build --release`.
-4. Verify that both `sculta` and `mini-blender` compiled cleanly without errors.
-5. Finally, give me a clear summary of:
-   - Where the compiled binaries are located and how to launch MiniBlender.
-   - What this setup CAN generate well (hard-surface props, sci-fi weapons, mechanical assemblies, boxy/modular architecture, CAD blueprints, procedural surface textures) and what it CANNOT generate (human bodies, organic human anatomy, rigged characters, soft cloth/hair simulation).
+1. **Repository Sync**:
+   - If you are not already inside the repo root, run:
+     `git clone https://github.com/usernamezain/3d-from-ai.git` and enter `3d-from-ai/`.
+   - If already inside, run `git pull origin main`.
+
+2. **Load Agent Instructions**:
+   - Immediately read `.agents/README.md`, `.agents/workflows/setup.md`, and `.agents/skills/sculta-quickref/SKILL.md` so you know every exact shortcut path, build flag, and modeling rule in this workspace.
+
+3. **Environment & Rust/Cargo Check**:
+   - Check `rustc --version` and `cargo --version`.
+   - **If Rust/Cargo is NOT installed**, STOP and ask me this single decision question:
+     > "Rust/Cargo is not installed on this system.
+     > - **Option A — Install Rust locally (`rustup`)**: Requires ~2.0–2.5 GB of free disk space (toolchain + Cargo build cache) and 4 GB+ RAM recommended.
+     > - **Option B — Proceed with GitHub Actions**: Build release binaries in the cloud with zero local disk/RAM build overhead.
+     > Do we have to install Rust locally, or do we need to proceed in GitHub Actions?"
+   - Wait for my answer before installing Rust or configuring CI.
+
+4. **Autonomous Build & Verification** (when Rust is ready):
+   - Detect OS & toolchains (`rustup toolchain list`):
+     - Build **Sculta CLI** in `working-area/forma`: use `cargo +stable-x86_64-pc-windows-gnullvm build --release -p sculta-cli` if that toolchain is installed on Windows, otherwise `cargo build --release -p sculta-cli`.
+     - Build **MiniBlender** in `mini-blender`: run `cargo build --release`.
+   - Verify both `working-area/forma/target/release/sculta(.exe)` and `mini-blender/target/release/mini-blender(.exe)` exist and run cleanly.
+
+5. **Final Onboarding Report**:
+   - Give me exact clickable/copyable paths and commands for:
+     - Launching **MiniBlender**
+     - Running **Sculta** to export `.glb`, `.obj`, `_preview.png`, `detailed-blueprint.svg`, and `blueprint_svg/`
+     - Where `working-area/scripts/`, `images/`, `output models/`, and `mini blender models/` live
+   - Explain clearly and honestly:
+     - **What we CAN generate well**: Hard-surface props, sci-fi weapons, mechanical assemblies, boxy/modular architecture & houses, watertight CSG parts, procedural surface textures (`mat(..., pattern=...)`), and multi-part CAD blueprints.
+     - **What we CANNOT generate well**: Realistic human bodies, human faces, organic human anatomy, skeletal bone rigging/IK, and soft cloth/hair physics.
+   - Ask what 3D model or image I want to build first!
 ```
