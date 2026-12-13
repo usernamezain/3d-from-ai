@@ -1,0 +1,31 @@
+{
+  "keymap": {
+    "grab": "G",
+    "rotate": "R",
+    "scale": "S",
+    "hide": "H",
+    "unhide_all": "Alt+H",
+    "frame_all": "F",
+    "toggle_play": "Space",
+    "toggle_grid": "Shift+G",
+    "toggle_wireframe": "Z"
+  },
+  "theme": {
+    "bg_viewport": [
+      0.22,
+      0.22,
+      0.23
+    ],
+    "accent_orange": [
+      232,
+      132,
+      42
+    ],
+    "left_panel_width": 230.0,
+    "right_panel_width": 280.0,
+    "bottom_panel_height": 64.0,
+    "show_grid": true,
+    "show_axes": true,
+    "wireframe": false
+  }
+}

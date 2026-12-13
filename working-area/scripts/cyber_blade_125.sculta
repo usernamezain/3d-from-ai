@@ -1,0 +1,122 @@
+# Cyber Tactical Blade (1.250 m exact) — High-Detail Reference Build
+# Oriented along X axis: tip at x = -0.625, pommel beak at x = +0.625 (total length = 1.250 m)
+# Thickness along Y (symmetric), blade edge along -Z, dorsal spine along +Z
+
+def blade_steel(p) = p | mat("blade_steel", color=(0.74, 0.77, 0.80), metallic=0.88, roughness=0.24)
+def spine_dark(p) = p | mat("spine_dark", color=(0.24, 0.26, 0.29), metallic=0.80, roughness=0.36)
+def armor_dark(p) = p | mat("armor_dark", color=(0.15, 0.17, 0.19), metallic=0.76, roughness=0.42)
+def gunmetal(p) = p | mat("gunmetal", color=(0.36, 0.39, 0.42), metallic=0.82, roughness=0.32)
+def cyan_glow(p) = p | mat("cyan_glow", color=(0.30, 0.90, 1.00), metallic=0.05, roughness=0.16, emissive=(0.18, 0.82, 1.00), emissive_strength=2.4)
+def hex_etch(p) = p | mat("hex_etch", color=(0.28, 0.31, 0.34), metallic=0.70, roughness=0.48)
+
+# 1. Razor-Tapered Swept Clip-Point Blade (wide root at y=0.00 -> x=+0.115, sharp clip-point tip at y=0.74 -> x=-0.625)
+blade_edge = blade_steel(
+  blade2d(
+    [
+      (-0.028, 0.00), (0.048, 0.00),
+      (0.050, 0.18), (0.046, 0.36), (0.030, 0.52), (0.006, 0.64),
+      (-0.022, 0.74), (-0.028, 0.62)
+    ],
+    0.018, 0.0018, tip_len=0.22
+  )
+  | rot(90, 0, 0)
+  | rot(0, -90, 0)
+  | rot(180, 0, 0)
+  | move(0.115, 0, 0.010)
+)
+
+# 2. Stepped Upper Spine Plate & Small Upper Blade Screw Boss
+blade_spine = spine_dark(
+  extrude2d([
+    (-0.565, 0.022), (-0.340, 0.034), (-0.320, 0.044), (0.065, 0.044),
+    (0.065, 0.020), (-0.320, 0.020), (-0.500, 0.014)
+  ], -0.010, 0.010)
+  | bevel("all", 0.0025)
+  | rot(90, 0, 0)
+)
+blade_screw = armor_dark(
+  cyl(0.0065, 0.024, segs=12, axis=y, at=(-0.265, 0, 0.028))
+)
+
+# 3. Micro Hexagonal Honeycomb Etching Cluster (Front Belly on Both Faces)
+_hex_tile = cyl(0.0085, 0.018, segs=6, axis=y)
+hex_row_1 = hex_etch(_hex_tile | move(-0.435, 0, -0.020) | array(4, (0.018, 0, 0)))
+hex_row_2 = hex_etch(_hex_tile | move(-0.426, 0, -0.007) | array(4, (0.018, 0, 0)))
+hex_row_3 = hex_etch(_hex_tile | move(-0.408, 0, 0.006) | array(3, (0.018, 0, 0)))
+
+# 4. Glowing Cyan Energy Circuit Channel (Stepped fuller strip + bolster cheek accent)
+cyan_channel_fwd = cyan_glow(
+  box(0.185, 0.021, 0.009) | bevel("all", 0.0015) | move(-0.285, 0, -0.008)
+)
+cyan_channel_step = cyan_glow(
+  box(0.045, 0.021, 0.009) | rot(0, -32, 0) | move(-0.180, 0, 0.004)
+)
+cyan_channel_aft = cyan_glow(
+  box(0.240, 0.022, 0.009) | bevel("all", 0.0015) | move(-0.045, 0, 0.016)
+)
+cyan_bolster_pip = cyan_glow(
+  box(0.028, 0.032, 0.008) | rot(0, 26, 0) | move(0.195, 0, 0.032)
+)
+
+# 5. Angular Bolster Shroud (with 5 Dorsal Rail Notches + Lower Finger Choil Guard)
+_rail_notches = box(0.010, 0.036, 0.016) | move(0.125, 0, 0.056) | array(5, (0.022, 0, 0))
+bolster_shroud = gunmetal(
+  extrude2d([
+    (0.045, -0.024), (0.075, -0.036), (0.115, -0.030), (0.140, -0.062),
+    (0.165, -0.032), (0.265, -0.036), (0.265, 0.054), (0.105, 0.054), (0.055, 0.028)
+  ], -0.015, 0.015)
+  | bevel("all", 0.003)
+  | rot(90, 0, 0)
+  | sub(_rail_notches)
+)
+
+# Dark Recessed Bolster Cheek Plate + 4 Slanted Cooling/Grip Ribs
+bolster_cheek = armor_dark(
+  extrude2d([
+    (0.095, -0.024), (0.138, -0.056), (0.158, -0.028),
+    (0.245, -0.028), (0.245, 0.020), (0.125, 0.020)
+  ], -0.017, 0.017)
+  | bevel("all", 0.002)
+  | rot(90, 0, 0)
+)
+bolster_ribs = gunmetal(
+  box(0.009, 0.038, 0.030) | bevel("all", 0.0015) | rot(0, 22, 0) | move(0.145, 0, -0.002) | array(4, (0.022, 0, 0))
+)
+
+# 6. Slanted Tactical Crossguard + 2 Guard Bolts + Octagonal Collar
+crossguard = gunmetal(
+  extrude2d([
+    (-0.018, -0.072), (0.018, -0.072), (0.024, 0.072), (-0.014, 0.072)
+  ], -0.021, 0.021)
+  | bevel("all", 0.004)
+  | rot(90, 0, 0)
+  | rot(0, -18, 0)
+  | move(0.275, 0, 0.004)
+)
+guard_bolts = armor_dark(
+  cyl(0.006, 0.048, segs=10, axis=y, at=[(0.252, 0, 0.056), (0.296, 0, -0.052)])
+)
+hilt_collar = armor_dark(
+  cyl(0.026, 0.028, segs=8, axis=x, at=(0.305, 0, 0.006))
+)
+
+# 7. Cylindrical Grip + 9 Angled Wrap Ribs
+hilt_core = armor_dark(
+  cyl(0.018, 0.255, segs=20, axis=x, at=(0.445, 0, 0.006))
+)
+grip_ribs = gunmetal(
+  torus(0.0185, 0.0038, segs=20, rings=8) | rot(0, 76, 0) | move(0.340, 0, 0.006) | array(9, (0.025, 0, 0))
+)
+
+# 8. Stepped Collar + Hooked Eagle-Beak Pommel (terminating at exact x = +0.625)
+pommel_collar = gunmetal(
+  cyl(0.023, 0.020, segs=12, axis=x, at=(0.578, 0, 0.006))
+)
+pommel_beak = gunmetal(
+  extrude2d([
+    (0.585, -0.014), (0.612, -0.014), (0.625, -0.028),
+    (0.625, 0.018), (0.608, 0.028), (0.585, 0.026)
+  ], -0.018, 0.018)
+  | bevel("all", 0.003)
+  | rot(90, 0, 0)
+)

@@ -1,0 +1,47 @@
+# Spider Turret Bot — Zero-gap articulated legs, knee pins, sensor eye & 7-barrel minigun
+def orange_armor(p) = p | mat("orange_armor", color=(0.88, 0.42, 0.14), metallic=0.35, roughness=0.45)
+def gunmetal(p) = p | mat("gunmetal", color=(0.24, 0.26, 0.29), metallic=0.78, roughness=0.36)
+def dark_steel(p) = p | mat("dark_steel", color=(0.14, 0.15, 0.17), metallic=0.82, roughness=0.42)
+
+# Central Rotating Base Ring + Core Sphere + Top Sensor Eye
+base_ring = orange_armor(cyl(0.36, 0.14, segs=24, at=(0, 0, 0.52)) | bevel("all", 0.02))
+base_cap = gunmetal(cyl(0.30, 0.18, segs=24, at=(0, 0, 0.56)))
+core_ball = orange_armor(sphere(0.34, segs=24, rings=16) | move(0, 0, 0.88))
+face_visor = dark_steel(box(0.28, 0.14, 0.22, at=(0, -0.30, 0.88)) | bevel("all", 0.03))
+top_sensor = dark_steel(cyl(0.055, 0.08, segs=14, axis=y, at=(-0.18, -0.26, 1.14)))
+side_pod_l = gunmetal(cyl(0.14, 0.12, segs=18, axis=x, at=(-0.34, 0, 0.88)) | bevel("outer_rim", 0.02))
+side_pod_r = gunmetal(cyl(0.14, 0.12, segs=18, axis=x, at=(0.34, 0, 0.88)) | bevel("outer_rim", 0.02))
+
+# Exhaust Pipes on Back
+exhaust_1 = dark_steel(cyl(0.045, 0.34, segs=12) | rot(-35, 0, 0) | move(-0.10, 0.28, 1.04))
+exhaust_2 = dark_steel(cyl(0.045, 0.34, segs=12) | rot(-35, 0, 0) | move(0.0, 0.30, 1.07))
+exhaust_3 = dark_steel(cyl(0.045, 0.34, segs=12) | rot(-35, 0, 0) | move(0.10, 0.28, 1.04))
+
+# 4 Articulated Zero-Gap Spider Legs with Hip & Knee Pin Joints
+def make_leg(ang_z) = (
+  gunmetal(box(0.54, 0.11, 0.11) | bevel("all", 0.015) | move(0.54, 0, 0.54))
+  | add(dark_steel(cyl(0.075, 0.14, segs=14, axis=y, at=(0.34, 0, 0.54))))
+  | add(dark_steel(cyl(0.08, 0.14, segs=14, axis=y, at=(0.78, 0, 0.54))))
+  | add(gunmetal(box(0.12, 0.12, 0.52) | bevel("all", 0.02) | rot(0, 16, 0) | move(0.84, 0, 0.32)))
+  | add(dark_steel(cone(0.065, 0.01, 0.22, segs=8) | rot(0, 180, 0) | move(0.90, 0, 0.10)))
+  | rot(0, 0, ang_z)
+)
+leg_fl = make_leg(-45)
+leg_fr = make_leg(-135)
+leg_bl = make_leg(45)
+leg_br = make_leg(135)
+
+# Top Rotary Minigun Turret
+neck = gunmetal(cyl(0.12, 0.28, segs=16, at=(0, 0, 1.24)))
+gun_housing = orange_armor(cyl(0.22, 0.56, segs=24, axis=y, at=(0, 0.06, 1.48)) | bevel("outer_rim", 0.03))
+gun_collar = gunmetal(cyl(0.24, 0.10, segs=24, axis=y, at=(0, -0.22, 1.48)))
+gun_handle = gunmetal(box(0.08, 0.36, 0.12, at=(0, 0.02, 1.74)) | bevel("all", 0.015))
+barrels = dark_steel(
+  cyl(0.038, 0.78, segs=12, axis=y, at=[
+    (0, -0.60, 1.48),
+    (0.11, -0.60, 1.48), (-0.11, -0.60, 1.48),
+    (0.055, -0.60, 1.575), (-0.055, -0.60, 1.575),
+    (0.055, -0.60, 1.385), (-0.055, -0.60, 1.385)
+  ])
+)
+muzzle_clamp = gunmetal(cyl(0.18, 0.12, segs=20, axis=y, at=(0, -0.88, 1.48)))

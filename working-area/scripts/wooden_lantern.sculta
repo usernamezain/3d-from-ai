@@ -1,0 +1,66 @@
+# Stylized Wooden Street Lantern (inspired by Stylized Wooden Lanter)
+# Multi-part named geometry for Mini-Blender & glTF export
+
+def wood(p) = p | mat("warm_wood", color=(0.44, 0.25, 0.13), metallic=0.04, roughness=0.72)
+def iron(p) = p | mat("forged_iron", color=(0.24, 0.27, 0.30), metallic=0.75, roughness=0.44)
+def glass_glow(p) = p | mat("amber_glass", color=(0.95, 0.60, 0.18), metallic=0.05, roughness=0.22, emissive=(1.0, 0.58, 0.15), emissive_strength=1.8)
+
+# 1. Tapered Iron Base Plinth
+base_foot = iron(
+  loft([
+    (0.00, [(-0.26, -0.26), (0.26, -0.26), (0.26, 0.26), (-0.26, 0.26)]),
+    (0.10, [(-0.22, -0.22), (0.22, -0.22), (0.22, 0.22), (-0.22, 0.22)])
+  ]) | bevel("top_rim", 0.015)
+)
+base_body = iron(
+  loft([
+    (0.10, [(-0.18, -0.18), (0.18, -0.18), (0.18, 0.18), (-0.18, 0.18)]),
+    (0.46, [(-0.15, -0.15), (0.15, -0.15), (0.15, 0.15), (-0.15, 0.15)])
+  ])
+)
+base_collar = iron(box(0.36, 0.36, 0.08, at=(0, 0, 0.50)) | bevel("all", 0.015))
+
+# 2. Tall Beveled Wooden Post
+main_post = wood(box(0.22, 0.22, 2.55, at=(0, 0, 1.80)) | bevel("all", 0.018))
+
+# 3. Horizontal Top Arm & Diagonal Brace
+top_arm = wood(box(1.42, 0.20, 0.20, at=(-0.56, 0, 2.86)) | bevel("all", 0.018))
+diag_brace = wood(box(0.14, 0.14, 0.96) | bevel("all", 0.012) | rot(0, -45, 0) | move(-0.36, 0, 2.46))
+
+# 4. Iron Bracket Collars + Bolts
+collar_top = iron(box(0.28, 0.28, 0.28, at=(0, 0, 2.86)) | bevel("all", 0.015))
+collar_mid = iron(box(0.28, 0.28, 0.26, at=(0, 0, 2.16)) | bevel("all", 0.015))
+collar_arm = iron(box(0.24, 0.26, 0.26, at=(-1.02, 0, 2.86)) | bevel("all", 0.015))
+collar_brace = iron(box(0.20, 0.20, 0.08) | bevel("all", 0.01) | rot(0, -45, 0) | move(-0.62, 0, 2.72))
+
+bolt_top = iron(cyl(0.028, 0.32, segs=8, axis=y, at=(0, 0, 2.86)))
+bolt_mid = iron(cyl(0.028, 0.32, segs=8, axis=y, at=(0, 0, 2.16)))
+bolt_arm = iron(cyl(0.028, 0.30, segs=8, axis=y, at=(-1.02, 0, 2.86)))
+
+# 5. Hanging Iron Chain (4 interlocking links)
+chain_1 = iron(torus(0.048, 0.014, segs=16, rings=8) | rot(90, 0, 0) | move(-1.02, 0, 2.68))
+chain_2 = iron(torus(0.048, 0.014, segs=16, rings=8) | rot(0, 90, 0) | move(-1.02, 0, 2.60))
+chain_3 = iron(torus(0.048, 0.014, segs=16, rings=8) | rot(90, 0, 0) | move(-1.02, 0, 2.52))
+chain_4 = iron(torus(0.048, 0.014, segs=16, rings=8) | rot(0, 90, 0) | move(-1.02, 0, 2.44))
+
+# 6. Tapered 4-Sided Lantern Housing (centered at x=-1.02)
+lantern_finial = iron(cyl(0.035, 0.05, segs=12, at=(-1.02, 0, 2.38)))
+lantern_cap = iron(
+  loft([
+    (2.16, [(-0.22, -0.22), (0.22, -0.22), (0.22, 0.22), (-0.22, 0.22)]),
+    (2.36, [(-0.08, -0.08), (0.08, -0.08), (0.08, 0.08), (-0.08, 0.08)])
+  ]) | move(-1.02, 0, 0)
+)
+lantern_eave = iron(box(0.52, 0.52, 0.06, at=(-1.02, 0, 2.14)) | bevel("all", 0.012))
+
+# Glowing Amber Glass Core
+lantern_glass = glass_glow(
+  loft([
+    (1.74, [(-0.14, -0.14), (0.14, -0.14), (0.14, 0.14), (-0.14, 0.14)]),
+    (2.12, [(-0.19, -0.19), (0.19, -0.19), (0.19, 0.19), (-0.19, 0.19)])
+  ]) | move(-1.02, 0, 0)
+)
+
+# Middle Iron Cross-Band & Bottom Frame
+lantern_band = iron(box(0.38, 0.38, 0.05, at=(-1.02, 0, 1.94)) | bevel("all", 0.01))
+lantern_base = iron(box(0.36, 0.36, 0.06, at=(-1.02, 0, 1.71)) | bevel("all", 0.012))

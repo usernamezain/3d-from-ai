@@ -1,0 +1,242 @@
+# AIGC Stylized Retro Computer Toy Diorama (4-View Turnaround)
+# Units: mm (Z-up, front facing -Y)
+units("mm")
+
+# --- 1. Pink Circular Base ---
+base_disc = cyl(104.0, 12.0, segs=48, z0=0.0)
+  | bevel(top_rim, 2.5, segs=2)
+  | mat("base_pink", color=(0.94, 0.44, 0.66), roughness=0.40)
+
+# --- 2. Desktop PC Base Unit ---
+pc_w = 156.0
+pc_d = 118.0
+pc_h = 42.0
+pc_z0 = 12.0
+
+_seam_cut = box(pc_w + 4.0, pc_d + 4.0, 2.2, at=(0, 0, pc_z0 + 21.0))
+  | cut(box(pc_w - 3.0, pc_d - 3.0, 4.0, at=(0, 0, pc_z0 + 21.0)))
+
+pc_base = box(pc_w, pc_d, pc_h, z0=pc_z0)
+  | bevel(all, 6.0, segs=3)
+  | cut(_seam_cut)
+  | mat("toy_white", color=(0.95, 0.94, 0.92), roughness=0.35)
+
+pc_display = box(16.0, 4.0, 7.0, at=(-10.0, -pc_d / 2.0, pc_z0 + 34.0))
+  | bevel(all, 1.0, segs=1)
+  | mat("screen_blue", color=(0.45, 0.72, 0.90), roughness=0.25)
+
+pc_nameplate = box(28.0, 4.0, 12.0, at=(36.0, -pc_d / 2.0 - 1.0, pc_z0 + 10.0))
+  | bevel(all, 1.0, segs=1)
+  | rot(0, 0, -4)
+  | mat("toy_white", color=(0.97, 0.97, 0.96), roughness=0.32)
+
+# Right-side circular dial on PC base
+side_dial_ring = cyl(11.0, 5.0, segs=24, axis=x, at=(pc_w / 2.0 + 1.0, -10.0, pc_z0 + 18.0))
+  | bevel(outer_rim, 1.0, segs=1)
+  | mat("dial_blue", color=(0.35, 0.65, 0.95), roughness=0.32)
+
+side_dial_core = cyl(6.5, 6.0, segs=24, axis=x, at=(pc_w / 2.0 + 2.0, -10.0, pc_z0 + 18.0))
+  | mat("toy_white", color=(0.96, 0.96, 0.95), roughness=0.30)
+
+# --- 3. Monitor Swivel Stand ---
+swivel_pad = box(92.0, 78.0, 10.0, z0=pc_z0 + pc_h - 1.0)
+  | bevel(all, 4.0, segs=2)
+  | mat("toy_white", color=(0.94, 0.93, 0.91), roughness=0.36)
+
+swivel_neck = cyl(30.0, 16.0, segs=32, z0=pc_z0 + pc_h + 7.0)
+  | mat("toy_grey", color=(0.86, 0.85, 0.84), roughness=0.40)
+
+# --- 4. Monitor Housing & Screen ---
+mon_z = pc_z0 + pc_h + 76.0
+mon_y = -4.0
+tilt = -5.0
+
+_mon_cut = box(106.0, 40.0, 84.0) | bevel(all, 7.0, segs=2)
+mon_bezel = box(136.0, 42.0, 114.0)
+  | bevel(all, 8.0, segs=3)
+  | cut(_mon_cut, at=(0, -14.0, 0))
+  | rot(tilt, 0, 0)
+  | move(0, mon_y - 12.0, mon_z)
+  | mat("toy_white", color=(0.96, 0.95, 0.93), roughness=0.34)
+
+# Top bezel tabs
+_tab = box(16.0, 14.0, 8.0) | bevel(all, 1.5, segs=1)
+tab_left  = _tab | rot(tilt, 0, 0) | move(-38.0, mon_y - 14.0, mon_z + 58.0) | mat("toy_white", color=(0.96, 0.95, 0.93), roughness=0.34)
+tab_right = _tab | rot(tilt, 0, 0) | move( 38.0, mon_y - 14.0, mon_z + 58.0) | mat("toy_white", color=(0.96, 0.95, 0.93), roughness=0.34)
+
+# Rear tapered CRT shell with back & side vents
+_rear_loft = loft([
+  (-28.0, [(-56.0, -48.0), (56.0, -48.0), (56.0, 48.0), (-56.0, 48.0)]),
+  ( 30.0, [(-42.0, -34.0), (42.0, -34.0), (42.0, 34.0), (-42.0, 34.0)])
+], segs=24)
+
+_back_vents = [box(2.2, 10.0, 14.0, at=(-30.0 + i * 6.0, 30.0, 18.0)) for i in range(11)]
+_side_vents_r = [box(10.0, 16.0, 2.2, at=(48.0, 14.0, -16.0 + i * 5.5)) for i in range(6)]
+_side_vents_l = [box(10.0, 16.0, 2.2, at=(-48.0, 14.0, -16.0 + i * 5.5)) for i in range(6)]
+
+mon_rear = _rear_loft
+  | rot(-90, 0, 0)
+  | bevel(all, 5.0, segs=2)
+  | cut(_back_vents)
+  | cut(_side_vents_r)
+  | cut(_side_vents_l)
+  | rot(tilt, 0, 0)
+  | move(0, mon_y + 34.0, mon_z + 2.0)
+  | mat("toy_white", color=(0.94, 0.93, 0.91), roughness=0.38)
+
+# Orange glowing screen
+mon_screen = box(110.0, 12.0, 88.0)
+  | bevel(all, 4.0, segs=2)
+  | rot(tilt, 0, 0)
+  | move(0, mon_y - 14.0, mon_z)
+  | mat("aigc_orange", color=(0.98, 0.56, 0.14), emissive=(0.95, 0.45, 0.08), emissive_strength=0.45, roughness=0.18)
+
+# 3D "aigc" text on screen
+aigc_text = text3d("aigc", height=20.0, depth=3.5)
+  | rot(90 + tilt, 0, 0)
+  | move(0.0, mon_y - 20.5, mon_z - 5.0)
+  | mat("text_white", color=(0.99, 0.99, 0.99), roughness=0.25)
+
+# Front bezel bottom buttons
+btn_blue   = cyl(4.2, 4.0, segs=16, axis=y) | rot(tilt, 0, 0) | move(-44.0, mon_y - 33.0, mon_z - 49.0) | mat("btn_blue", color=(0.32, 0.64, 0.96), roughness=0.3)
+btn_yellow = cyl(4.2, 4.0, segs=16, axis=y) | rot(tilt, 0, 0) | move(-32.0, mon_y - 33.0, mon_z - 49.0) | mat("btn_yellow", color=(0.98, 0.80, 0.22), roughness=0.3)
+
+# --- 5. Back Cables & Ports ---
+port_back_l = cyl(6.0, 5.0, segs=16, axis=y, at=(-28.0, mon_y + 62.0, mon_z - 22.0))
+  | mat("toy_grey", color=(0.82, 0.81, 0.80), roughness=0.4)
+
+port_back_r = box(16.0, 6.0, 14.0, at=(28.0, mon_y + 62.0, mon_z - 22.0))
+  | bevel(all, 1.5, segs=1)
+  | mat("toy_grey", color=(0.82, 0.81, 0.80), roughness=0.4)
+
+cable_left = tube([
+  (-28.0, mon_y + 64.0, mon_z - 22.0),
+  (-28.0, 74.0, 72.0),
+  (-28.0, 76.0, 38.0),
+  (-34.0, 76.0, 22.0),
+  (-44.0, 68.0, 26.0),
+  (-44.0, 56.0, 26.0)
+], r=2.6)
+  | mat("cable_white", color=(0.92, 0.91, 0.90), roughness=0.38)
+
+cable_right = tube([
+  (28.0, mon_y + 64.0, mon_z - 22.0),
+  (28.0, 74.0, 70.0),
+  (28.0, 76.0, 36.0),
+  (28.0, 56.0, 28.0)
+], r=2.6)
+  | mat("cable_white", color=(0.92, 0.91, 0.90), roughness=0.38)
+
+# --- 6. Right-Side Monitor Controls (Lens, Green Badge, Switches) ---
+lens_outer = cyl(14.0, 10.0, segs=24, axis=x)
+  | bevel(outer_rim, 2.0, segs=2)
+  | rot(tilt, 0, 0)
+  | move(69.0, mon_y - 4.0, mon_z - 4.0)
+  | mat("lens_black", color=(0.14, 0.14, 0.16), roughness=0.25)
+
+lens_inner = cyl(7.5, 12.0, segs=24, axis=x)
+  | rot(tilt, 0, 0)
+  | move(70.0, mon_y - 4.0, mon_z - 4.0)
+  | mat("lens_glass", color=(0.06, 0.08, 0.10), metallic=0.3, roughness=0.10)
+
+right_green_badge = cyl(9.5, 5.0, segs=24, axis=x)
+  | bevel(outer_rim, 1.5, segs=1)
+  | rot(tilt, 0, 0)
+  | move(68.0, mon_y - 10.0, mon_z + 32.0)
+  | mat("lime_green", color=(0.64, 0.88, 0.34), roughness=0.35)
+
+switch_bar = box(5.0, 22.0, 7.0)
+  | bevel(all, 1.0, segs=1)
+  | rot(tilt, 0, 0)
+  | move(68.0, mon_y - 10.0, mon_z - 28.0)
+  | mat("switch_red", color=(0.90, 0.24, 0.28), roughness=0.35)
+
+# --- 7. Front Stickers & Cute Characters ---
+# Blue speech bubble (top-left of monitor)
+speech_bubble = box(36.0, 9.0, 22.0)
+  | bevel(all, 3.0, segs=2)
+  | move(-62.0, mon_y - 34.0, mon_z + 22.0)
+  | mat("btn_blue", color=(0.30, 0.64, 0.96), roughness=0.32)
+
+_sdot = sphere(2.2, segs=12, rings=8)
+speech_dots = _sdot
+  | add(_sdot, at=(7.0, 0, 0))
+  | add(_sdot, at=(14.0, 0, 0))
+  | add(_sdot, at=(21.0, 0, 0))
+  | move(-72.5, mon_y - 38.5, mon_z + 22.0)
+  | mat("text_white", color=(0.99, 0.99, 0.99), roughness=0.25)
+
+# Lime-green 5-point star (top-right of monitor)
+_star_pts = [
+  (  0.0, 17.0), (  4.5,  6.0), ( 16.0,  5.0), (  7.0, -2.5), ( 10.0, -14.0),
+  (  0.0, -7.5), (-10.0,-14.0), ( -7.0, -2.5), (-16.0,  5.0), ( -4.5,  6.0)
+]
+star_badge = extrude2d(_star_pts, -3.5, 3.5)
+  | bevel(top_rim, 1.2, segs=1)
+  | rot(90 + tilt, 12, 0)
+  | move(44.0, mon_y - 33.0, mon_z + 52.0)
+  | mat("lime_green", color=(0.64, 0.88, 0.34), roughness=0.35)
+
+star_eye_l = sphere(2.0, segs=12, rings=8) | move(41.5, mon_y - 37.0, mon_z + 54.0) | mat("eye_black", color=(0.08, 0.08, 0.09), roughness=0.2)
+star_eye_r = sphere(2.0, segs=12, rings=8) | move(47.0, mon_y - 37.0, mon_z + 53.0) | mat("eye_black", color=(0.08, 0.08, 0.09), roughness=0.2)
+
+# Yellow smiley badge (right edge of monitor)
+smiley_disc = cyl(12.5, 5.0, segs=24, axis=y)
+  | bevel(outer_rim, 1.5, segs=1)
+  | rot(tilt, 0, -10)
+  | move(60.0, mon_y - 33.0, mon_z + 10.0)
+  | mat("btn_yellow", color=(0.98, 0.84, 0.22), roughness=0.30)
+
+# Yellow spiky sun character (front-left of PC base)
+_sun_pts = [
+  (  0.0, 19.0), (  5.0, 12.0), ( 13.5, 13.5), ( 12.0,  5.0),
+  ( 19.0,  0.0), ( 12.0, -5.0), ( 13.5,-13.5), (  5.0,-12.0),
+  (  0.0,-19.0), ( -5.0,-12.0), (-13.5,-13.5), (-12.0, -5.0),
+  (-19.0,  0.0), (-12.0,  5.0), (-13.5, 13.5), ( -5.0, 12.0)
+]
+sun_badge = extrude2d(_sun_pts, -4.0, 4.0)
+  | bevel(top_rim, 1.2, segs=1)
+  | rot(90, 0, 0)
+  | move(-28.0, -pc_d / 2.0 - 6.0, pc_z0 + 14.0)
+  | mat("btn_yellow", color=(0.98, 0.78, 0.22), roughness=0.35)
+
+sun_eye_l = sphere(2.0, segs=12, rings=8) | move(-32.0, -pc_d / 2.0 - 10.5, pc_z0 + 18.0) | mat("eye_black", color=(0.08, 0.08, 0.09), roughness=0.2)
+sun_eye_r = sphere(2.0, segs=12, rings=8) | move(-24.0, -pc_d / 2.0 - 10.5, pc_z0 + 18.0) | mat("eye_black", color=(0.08, 0.08, 0.09), roughness=0.2)
+
+# Pink/orange flame torch (left side of PC base)
+torch_cup = cone(7.0, 10.0, 14.0, segs=20, z0=pc_z0 + pc_h - 2.0)
+  | move(-62.0, -34.0, 0.0)
+  | mat("base_pink", color=(0.94, 0.44, 0.66), roughness=0.38)
+
+flame_outer = revolve([
+  (0.0,  0.0),
+  (9.5,  6.0),
+  (10.5, 13.0),
+  (7.0,  22.0),
+  (2.5,  30.0),
+  (0.0,  34.0)
+], segs=20)
+  | move(-62.0, -34.0, pc_z0 + pc_h + 10.0)
+  | mat("flame_orange", color=(0.98, 0.48, 0.14), emissive=(0.95, 0.38, 0.06), emissive_strength=0.4, roughness=0.30)
+
+# --- 8. Background Decorative Diorama Shapes ---
+deco_purple_orb = sphere(20.0, segs=24, rings=16, at=(-74.0, 12.0, pc_z0 + 48.0))
+  | mat("pastel_purple", color=(0.74, 0.68, 0.96), roughness=0.42)
+
+deco_blue_pill_l = cyl(10.0, 44.0, segs=20)
+  | bevel(all, 4.0, segs=2)
+  | rot(0, -28, 0)
+  | move(-82.0, -8.0, pc_z0 + 26.0)
+  | mat("btn_blue", color=(0.35, 0.68, 0.96), roughness=0.38)
+
+deco_blue_pill_r = cyl(9.0, 40.0, segs=20)
+  | bevel(all, 4.0, segs=2)
+  | rot(0, 32, 0)
+  | move(82.0, 30.0, pc_z0 + 28.0)
+  | mat("btn_blue", color=(0.35, 0.68, 0.96), roughness=0.38)
+
+deco_green_fin = cyl(11.0, 36.0, segs=20)
+  | bevel(all, 4.0, segs=2)
+  | rot(0, 14, 0)
+  | move(66.0, 42.0, pc_z0 + 44.0)
+  | mat("lime_green", color=(0.64, 0.88, 0.34), roughness=0.38)

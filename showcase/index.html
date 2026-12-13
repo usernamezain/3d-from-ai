@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D AI Studio — Given vs Created Showcase</title>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --border: #272c38;
+      --text: #e8ecf2;
+      --muted: #9aa3b2;
+      --accent: #e8842a;
+      --accent-soft: rgba(232, 132, 42, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      padding: 24px 32px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: #12151b;
+    }
+    header h1 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }
+    header h1 span { color: var(--accent); }
+    header p { color: var(--muted); font-size: 0.9rem; }
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.15s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .banner {
+      margin: 16px 32px 0;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: rgba(56, 139, 253, 0.1);
+      border: 1px solid rgba(56, 139, 253, 0.25);
+      color: #a5c9ff;
+      font-size: 0.84rem;
+    }
+    .banner code {
+      background: rgba(0,0,0,0.35);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #fff;
+    }
+    main {
+      padding: 24px 32px 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
+      gap: 22px;
+    }
+    @media (max-width: 640px) {
+      main { grid-template-columns: 1fr; padding: 16px; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-title { font-weight: 650; font-size: 1.05rem; }
+    .badge {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      min-height: 310px;
+    }
+    .pane {
+      background: #12141a;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      min-height: 310px;
+    }
+    .pane-label {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 5;
+      background: rgba(15, 17, 21, 0.82);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .pane img {
+      width: 100%;
+      height: 310px;
+      object-fit: contain;
+      background: #14171f;
+      padding: 8px;
+    }
+    .no-ref {
+      height: 310px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 20px;
+    }
+    model-viewer {
+      width: 100%;
+      height: 310px;
+      background: radial-gradient(circle at center, #232834 0%, #111319 100%);
+    }
+    .card-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .view-tabs, .dl-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn, .dl-btn {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #1f242e;
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #111;
+      font-weight: 600;
+    }
+    .dl-btn:hover { border-color: var(--accent); color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1><span>AI 3D Studio</span> — Reference vs Created Showcase</h1>
+      <p>Every model generated with Forma / Rootcause &amp; editable in Mini-Blender</p>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="setFilter('all', this)">All (26)</button>
+      <button class="filter-btn" onclick="setFilter('robots', this)">Robots &amp; Characters</button>
+      <button class="filter-btn" onclick="setFilter('architecture', this)">Architecture &amp; Props</button>
+      <button class="filter-btn" onclick="setFilter('tech', this)">Tech &amp; Gadgets</button>
+      <button class="filter-btn" onclick="setFilter('nature', this)">Nature &amp; Trees</button>
+    </div>
+  </header>
+
+  <div class="banner">
+    Tip: For live interactive 3D <code>.glb</code> rotation in the browser, run <code>python -m http.server 8080</code> in the root folder and open <code>http://localhost:8080/showcase/</code>.
+  </div>
+
+  <main id="grid"></main>
+
+  <script>
+    const MODELS = [
+      { id: "sci_fi_blaster", title: "Sci-Fi Blaster Pistol", cat: "tech", engine: "Forma / Sculta (25 parts)", ref: "../output models/sci_fi_blaster/reference.jpg", glb: "../output models/sci_fi_blaster/sci_fi_blaster.glb", preview: "../output models/sci_fi_blaster/sci_fi_blaster_preview.png", svg: "../output models/sci_fi_blaster/sci_fi_blaster_blueprint.svg" },
+      { id: "fantasy_greatsword", title: "Fantasy Greatsword", cat: "architecture", engine: "Forma / Sculta (14 parts)", ref: "../output models/fantasy_greatsword/reference.jpg", glb: "../output models/fantasy_greatsword/fantasy_greatsword.glb", preview: "../output models/fantasy_greatsword/fantasy_greatsword_preview.png", svg: "../output models/fantasy_greatsword/fantasy_greatsword_blueprint.svg" },
+      { id: "vtol_scout_drone", title: "VTOL Scout Drone", cat: "robots", engine: "Forma / Sculta (29 parts)", ref: "../output models/vtol_scout_drone/reference.jpg", glb: "../output models/vtol_scout_drone/vtol_scout_drone.glb", preview: "../output models/vtol_scout_drone/vtol_scout_drone_preview.png", svg: "../output models/vtol_scout_drone/vtol_scout_drone_blueprint.svg" },
+      { id: "arachnid_mech", title: "Arachnid Mech (8-Legged Spider)", cat: "robots", engine: "Forma / Sculta (38 parts)", ref: "../output models/arachnid_mech/reference.jpg", glb: "../output models/arachnid_mech/arachnid_mech.glb", preview: "../output models/arachnid_mech/arachnid_mech_preview.png", svg: "../output models/arachnid_mech/arachnid_mech_blueprint.svg" },
+      { id: "orb_cam_bot", title: "Orb Cam Bot", cat: "robots", engine: "Forma v0.4.6 (13 parts)", ref: "../output models/orb_cam_bot/reference.jfif", glb: "../output models/orb_cam_bot/orb_cam_bot.glb", preview: "../output models/orb_cam_bot/orb_cam_bot_preview.png", svg: "../output models/orb_cam_bot/orb_cam_bot_blueprint.svg" },
+      { id: "telemart_bot", title: "Telemart Mascot Bot", cat: "robots", engine: "Forma v0.4.6 (30 parts)", ref: "../output models/telemart_bot/reference.jfif", glb: "../output models/telemart_bot/telemart_bot.glb", preview: "../output models/telemart_bot/telemart_bot_preview.png", svg: "../output models/telemart_bot/telemart_bot_blueprint.svg" },
+      { id: "box_bot_cargo", title: "Box Bot & Companion Crate", cat: "robots", engine: "Forma v0.4.6 (22 parts)", ref: "../output models/box_bot_cargo/reference.jfif", glb: "../output models/box_bot_cargo/box_bot_cargo.glb", preview: "../output models/box_bot_cargo/box_bot_cargo_preview.png", svg: "../output models/box_bot_cargo/box_bot_cargo_blueprint.svg" },
+      { id: "bmo_bot", title: "BMO Console Bot", cat: "robots", engine: "Forma v0.4.6 (22 parts)", ref: "../output models/bmo_bot/reference.jfif", glb: "../output models/bmo_bot/bmo_bot.glb", preview: "../output models/bmo_bot/bmo_bot_preview.png", svg: "../output models/bmo_bot/bmo_bot_blueprint.svg" },
+      { id: "voxel_hoodie_kid", title: "Voxel Hoodie Kid", cat: "robots", engine: "Forma v0.4.6 (29 parts)", ref: "../output models/voxel_hoodie_kid/reference.jfif", glb: "../output models/voxel_hoodie_kid/voxel_hoodie_kid.glb", preview: "../output models/voxel_hoodie_kid/voxel_hoodie_kid_preview.png", svg: "../output models/voxel_hoodie_kid/voxel_hoodie_kid_blueprint.svg" },
+      { id: "voxel_luffy", title: "Voxel Luffy", cat: "robots", engine: "Forma v0.4.6 (29 parts)", ref: "../output models/voxel_luffy/reference.jfif", glb: "../output models/voxel_luffy/voxel_luffy.glb", preview: "../output models/voxel_luffy/voxel_luffy_preview.png", svg: "../output models/voxel_luffy/voxel_luffy_blueprint.svg" },
+      { id: "spider_turret_bot", title: "Spider Turret Bot", cat: "robots", engine: "Forma v0.4.6 (19 parts)", ref: "../output models/spider_turret_bot/reference.jfif", glb: "../output models/spider_turret_bot/spider_turret_bot.glb", preview: "../output models/spider_turret_bot/spider_turret_bot_preview.png", svg: "../output models/spider_turret_bot/spider_turret_bot_blueprint.svg" },
+      { id: "wheel_cam_bot", title: "Wheel Cam Bot", cat: "robots", engine: "Forma v0.4.6 (16 parts)", ref: "../output models/wheel_cam_bot/reference.jfif", glb: "../output models/wheel_cam_bot/wheel_cam_bot.glb", preview: "../output models/wheel_cam_bot/wheel_cam_bot_preview.png", svg: "../output models/wheel_cam_bot/wheel_cam_bot_blueprint.svg" },
+      { id: "retro_cassette_bot", title: "Retro Cassette Player", cat: "tech", engine: "Forma v0.4.6 (16 parts)", ref: "../output models/retro_cassette_bot/reference.jfif", glb: "../output models/retro_cassette_bot/retro_cassette_bot.glb", preview: "../output models/retro_cassette_bot/retro_cassette_bot_preview.png", svg: "../output models/retro_cassette_bot/retro_cassette_bot_blueprint.svg" },
+      { id: "tascam_cyber_recorder", title: "Tascam Cyber Recorder", cat: "tech", engine: "Forma v0.4.6 (12 parts)", ref: "../output models/tascam_cyber_recorder/reference.jfif", glb: "../output models/tascam_cyber_recorder/tascam_cyber_recorder.glb", preview: "../output models/tascam_cyber_recorder/tascam_cyber_recorder_preview.png", svg: "../output models/tascam_cyber_recorder/tascam_cyber_recorder_blueprint.svg" },
+      {
+        id: "bold_bot",
+        title: "Bold Bot (Chibi CRT Robot)",
+        cat: "robots",
+        engine: "Forma v0.4.6 (58 parts)",
+        ref: "../output models/bold_bot/reference.jfif",
+        glb: "../output models/bold_bot/bold_bot.glb",
+        preview: "../output models/bold_bot/bold_bot_preview.png",
+        svg: "../output models/bold_bot/bold_bot_blueprint.svg"
+      },
+      {
+        id: "pavilion_lu_yi",
+        title: "Pavilion (Lu Yi)",
+        cat: "architecture",
+        engine: "Forma v0.4.6",
+        ref: "../output models/pavilion_lu_yi/reference.jfif",
+        glb: "../output models/pavilion_lu_yi/pavilion.glb",
+        preview: "../output models/pavilion_lu_yi/pavilion_preview.png",
+        svg: "../output models/pavilion_lu_yi/pavilion_blueprint.svg"
+      },
+      {
+        id: "stone_hawk_statue",
+        title: "Stone Hawk Statue",
+        cat: "architecture",
+        engine: "Forma v0.4.6",
+        ref: "../output models/stone_hawk_statue/reference.jfif",
+        glb: "../output models/stone_hawk_statue/stone_hawk.glb",
+        preview: "../output models/stone_hawk_statue/stone_hawk_preview.png",
+        svg: "../output models/stone_hawk_statue/stone_hawk_blueprint.svg"
+      },
+      {
+        id: "wooden_lantern",
+        title: "Stylized Wooden Lantern",
+        cat: "architecture",
+        engine: "Forma v0.4.6",
+        ref: "../output models/wooden_lantern/reference.jfif",
+        glb: "../output models/wooden_lantern/wooden_lantern.glb",
+        preview: "../output models/wooden_lantern/wooden_lantern_preview.png",
+        svg: "../output models/wooden_lantern/wooden_lantern_blueprint.svg"
+      },
+      {
+        id: "log_cabin",
+        title: "Wooden Log Cabin",
+        cat: "architecture",
+        engine: "Forma / Sculta",
+        ref: "../output models/log_cabin/reference.jpeg",
+        glb: "../output models/log_cabin/log_cabin.glb",
+        preview: "../output models/log_cabin/log_cabin_quad.png",
+        svg: "../output models/log_cabin/log_cabin.svg",
+        stl: "../output models/log_cabin/log_cabin.stl"
+      },
+      {
+        id: "aigc_computer",
+        title: "AIGC Retro Monitor",
+        cat: "tech",
+        engine: "Forma / Sculta",
+        ref: "../output models/aigc_computer/reference.jpeg",
+        glb: "../output models/aigc_computer/aigc_computer.glb",
+        preview: "../output models/aigc_computer/aigc_computer_quad.png",
+        svg: "../output models/aigc_computer/aigc_computer.svg",
+        stl: "../output models/aigc_computer/aigc_computer.stl"
+      },
+      {
+        id: "macro_pad_2026",
+        title: "2026 Macro Pad",
+        cat: "tech",
+        engine: "Forma + BoneDry",
+        ref: "../output models/macro_pad_2026/reference.jpeg",
+        glb: "../output models/macro_pad_2026/macro_pad_2026.glb",
+        preview: "../output models/macro_pad_2026/macro_pad_2026_quad.png",
+        svg: "../output models/macro_pad_2026/macro_pad_2026.svg",
+        stl: "../output models/macro_pad_2026/macro_pad_2026.stl"
+      },
+      {
+        id: "retro_computer",
+        title: "Retro Terminal & Plant",
+        cat: "tech",
+        engine: "Forma / Sculta",
+        ref: "../output models/retro_computer/reference.jfif",
+        glb: "../output models/retro_computer/retro_computer.glb",
+        preview: "../output models/retro_computer/retro_computer_quad.png",
+        svg: "../output models/retro_computer/retro_computer.svg",
+        stl: "../output models/retro_computer/retro_computer.stl"
+      },
+      {
+        id: "question_block",
+        title: "Question Block",
+        cat: "architecture",
+        engine: "Forma / Sculta",
+        ref: "../output models/question_block/reference.jfif",
+        glb: "../output models/question_block/question_block.glb",
+        preview: "../output models/question_block/question_block_quad.png",
+        svg: "../output models/question_block/question_block.svg",
+        stl: "../output models/question_block/question_block.stl"
+      },
+      {
+        id: "scots_pine",
+        title: "Scots Pine Tree",
+        cat: "nature",
+        engine: "Rootcause",
+        ref: null,
+        glb: "../output models/scots_pine/scots_pine.glb",
+        preview: "../output models/scots_pine/scots_pine_lookdev6.png",
+        svg: null
+      },
+      {
+        id: "japanese_maple",
+        title: "Japanese Maple Tree",
+        cat: "nature",
+        engine: "Rootcause",
+        ref: null,
+        glb: "../output models/japanese_maple/japanese_maple.glb",
+        preview: "../output models/japanese_maple/japanese_maple_lookdev6.png",
+        svg: null
+      },
+      {
+        id: "tussock_grass",
+        title: "Tussock Grass Clump",
+        cat: "nature",
+        engine: "Rootcause",
+        ref: null,
+        glb: "../output models/tussock_grass/tussock_grass.glb",
+        preview: "../output models/tussock_grass/tussock_grass_preview.png",
+        svg: null
+      }
+    ];
+
+    let activeFilter = "all";
+
+    function setFilter(cat, btn) {
+      activeFilter = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+
+    function switchView(id, mode, btn) {
+      const card = document.getElementById("card-" + id);
+      card.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const m = MODELS.find(x => x.id === id);
+      const container = document.getElementById("created-" + id);
+      if (mode === "3d") {
+        container.innerHTML = `<span class="pane-label">Created 3D (.glb)</span>
+          <model-viewer src="${m.glb}" poster="${m.preview}" camera-controls auto-rotate shadow-intensity="1"></model-viewer>`;
+      } else if (mode === "png") {
+        container.innerHTML = `<span class="pane-label">Created Studio Render</span>
+          <img src="${m.preview}" alt="${m.title} render" />`;
+      } else if (mode === "svg" && m.svg) {
+        container.innerHTML = `<span class="pane-label">Created SVG Blueprint</span>
+          <img src="${m.svg}" alt="${m.title} blueprint" style="background:#f7f8fa;" />`;
+      }
+    }
+
+    function render() {
+      const grid = document.getElementById("grid");
+      const items = activeFilter === "all" ? MODELS : MODELS.filter(m => m.cat === activeFilter);
+      grid.innerHTML = items.map(m => `
+        <article class="card" id="card-${m.id}">
+          <div class="card-head">
+            <span class="card-title">${m.title}</span>
+            <span class="badge">${m.engine}</span>
+          </div>
+          <div class="compare">
+            <div class="pane">
+              <span class="pane-label">Given Reference</span>
+              ${m.ref ? `<img src="${m.ref}" alt="${m.title} reference" />` : `<div class="no-ref">Procedural Botanical Asset<br/>(Seed-Generated)</div>`}
+            </div>
+            <div class="pane" id="created-${m.id}">
+              <span class="pane-label">Created 3D (.glb)</span>
+              <model-viewer src="${m.glb}" poster="${m.preview}" camera-controls auto-rotate shadow-intensity="1"></model-viewer>
+            </div>
+          </div>
+          <div class="card-foot">
+            <div class="view-tabs">
+              <button class="tab-btn active" onclick="switchView('${m.id}', '3d', this)">3D</button>
+              <button class="tab-btn" onclick="switchView('${m.id}', 'png', this)">Render PNG</button>
+              ${m.svg ? `<button class="tab-btn" onclick="switchView('${m.id}', 'svg', this)">Blueprint SVG</button>` : ""}
+            </div>
+            <div class="dl-links">
+              <a class="dl-btn" href="${m.glb}" download>.glb</a>
+              ${m.stl ? `<a class="dl-btn" href="${m.stl}" download>.stl</a>` : ""}
+              ${m.svg ? `<a class="dl-btn" href="${m.svg}" download>.svg</a>` : ""}
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+    render();
+  </script>
+</body>
+</html>

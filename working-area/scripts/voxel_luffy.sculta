@@ -1,0 +1,55 @@
+# Voxel Luffy — Zero-gap joints, cheek scar, spiky hair, vest pockets & sandals
+def skin(p) = p | mat("skin", color=(0.94, 0.72, 0.56), metallic=0.02, roughness=0.58)
+def hair(p) = p | mat("black_hair", color=(0.12, 0.12, 0.14), metallic=0.05, roughness=0.72)
+def vest_red(p) = p | mat("vest_red", color=(0.82, 0.22, 0.22), metallic=0.04, roughness=0.60)
+def shorts_blue(p) = p | mat("shorts_blue", color=(0.18, 0.48, 0.76), metallic=0.04, roughness=0.65)
+def sash_gold(p) = p | mat("sash_gold", color=(0.92, 0.74, 0.22), metallic=0.05, roughness=0.55)
+def hat_straw(p) = p | mat("straw_hat", color=(0.90, 0.72, 0.32), metallic=0.02, roughness=0.78)
+def white_cuff(p) = p | mat("white_cuff", color=(0.94, 0.94, 0.94), metallic=0.02, roughness=0.6)
+def mouth_dark(p) = p | mat("mouth_dark", color=(0.45, 0.16, 0.18), metallic=0.0, roughness=0.6)
+
+# Bare Voxel Legs, Sandals + Straps & Blue Shorts with White Cuffs
+sandal_l = hat_straw(box(0.18, 0.28, 0.05, at=(-0.18, -0.02, 0.025)))
+sandal_r = hat_straw(box(0.18, 0.28, 0.05, at=(0.18, -0.02, 0.025)))
+strap_l = vest_red(box(0.18, 0.06, 0.03, at=(-0.18, -0.05, 0.06)))
+strap_r = vest_red(box(0.18, 0.06, 0.03, at=(0.18, -0.05, 0.06)))
+leg_l = skin(box(0.14, 0.14, 0.42, at=(-0.18, 0, 0.25)))
+leg_r = skin(box(0.14, 0.14, 0.42, at=(0.18, 0, 0.25)))
+cuff_l = white_cuff(box(0.22, 0.22, 0.07, at=(-0.18, 0, 0.46)))
+cuff_r = white_cuff(box(0.22, 0.22, 0.07, at=(0.18, 0, 0.46)))
+short_l = shorts_blue(box(0.20, 0.20, 0.24, at=(-0.18, 0, 0.59)))
+short_r = shorts_blue(box(0.20, 0.20, 0.24, at=(0.18, 0, 0.59)))
+pelvis = shorts_blue(box(0.48, 0.24, 0.14, at=(0, 0, 0.70)))
+
+# Yellow Sash + Open Red Vest + Chest + Neck
+sash = sash_gold(box(0.50, 0.27, 0.14, at=(0, 0, 0.80)) | bevel("all", 0.015))
+sash_tail = sash_gold(box(0.10, 0.08, 0.28) | rot(20, 15, 0) | move(0.24, 0.16, 0.68))
+chest = skin(box(0.42, 0.24, 0.44, at=(0, 0, 1.06)))
+vest_l = vest_red(box(0.16, 0.28, 0.44, at=(-0.17, -0.01, 1.06)) | bevel("all", 0.015))
+vest_r = vest_red(box(0.16, 0.28, 0.44, at=(0.17, -0.01, 1.06)) | bevel("all", 0.015))
+vest_back = vest_red(box(0.48, 0.10, 0.44, at=(0, 0.10, 1.06)) | bevel("all", 0.015))
+neck = skin(cyl(0.11, 0.14, segs=12, at=(0, 0, 1.29)))
+
+# Zero-Gap Articulated Arms & Fists
+shoulder_l = vest_red(sphere(0.10, segs=12, rings=8) | move(-0.26, 0, 1.20))
+shoulder_r = vest_red(sphere(0.10, segs=12, rings=8) | move(0.26, 0, 1.20))
+sleeve_l = vest_red(box(0.18, 0.18, 0.24) | rot(0, -25, 0) | move(-0.33, 0, 1.11))
+arm_l = skin(box(0.14, 0.14, 0.24) | rot(0, -25, 0) | move(-0.40, -0.04, 0.94))
+fist_l = skin(box(0.16, 0.16, 0.16, at=(-0.45, -0.06, 0.82)) | bevel("all", 0.02))
+
+sleeve_r = vest_red(box(0.18, 0.18, 0.26) | rot(0, -135, 0) | move(0.35, 0, 1.30))
+arm_r = skin(box(0.14, 0.14, 0.28) | rot(0, -135, 0) | move(0.49, 0, 1.44))
+fist_r = skin(box(0.18, 0.18, 0.18, at=(0.60, 0, 1.55)) | bevel("all", 0.02))
+
+# Voxel Head, Big Happy Grin, Cheek Scar, Spiky Black Hair & Straw Hat
+head = skin(box(0.54, 0.50, 0.50, at=(0, 0, 1.54)) | bevel("all", 0.02))
+grin_bg = mouth_dark(box(0.30, 0.03, 0.12, at=(0, -0.255, 1.44)))
+teeth = white_cuff(box(0.26, 0.035, 0.05, at=(0, -0.26, 1.47)))
+eye_l = hair(box(0.10, 0.03, 0.04, at=(-0.13, -0.255, 1.58)))
+eye_r = hair(box(0.10, 0.03, 0.04, at=(0.13, -0.255, 1.58)))
+cheek_scar = hair(box(0.08, 0.02, 0.015, at=(-0.15, -0.255, 1.52)))
+hair_cap = hair(box(0.58, 0.54, 0.20, at=(0, 0.02, 1.78)))
+hair_tufts = hair(box(0.10, 0.06, 0.10, at=[(-0.20 + i * 0.10, -0.24, 1.69 - (i % 2) * 0.03) for i in range(5)]))
+hat_brim = hat_straw(cyl(0.54, 0.06, segs=16, at=(0, 0.02, 1.88)))
+hat_band = vest_red(cyl(0.34, 0.08, segs=16, at=(0, 0.02, 1.94)))
+hat_crown = hat_straw(cyl(0.32, 0.22, segs=16, at=(0, 0.02, 2.04)) | bevel("top_rim", 0.04))

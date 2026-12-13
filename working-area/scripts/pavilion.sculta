@@ -1,0 +1,92 @@
+# Stylized East-Asian Pavilion (inspired by Pavilion, Lu Yi)
+# Multi-part named geometry for Mini-Blender & glTF export
+
+# Materials helper macros
+def stone(p) = p | mat("stone", color=(0.52, 0.54, 0.53), metallic=0.05, roughness=0.82)
+def stone_trim(p) = p | mat("stone_trim", color=(0.44, 0.46, 0.45), metallic=0.05, roughness=0.86)
+def wood_red(p) = p | mat("wood_red", color=(0.45, 0.21, 0.21), metallic=0.04, roughness=0.72)
+def wood_dark(p) = p | mat("wood_dark", color=(0.28, 0.16, 0.15), metallic=0.04, roughness=0.76)
+def tile_slate(p) = p | mat("tile_slate", color=(0.29, 0.34, 0.36), metallic=0.12, roughness=0.58)
+def bronze_bell(p) = p | mat("bronze_bell", color=(0.35, 0.44, 0.38), metallic=0.65, roughness=0.42)
+
+# 1. Stone Platform & Side Buttresses
+plinth_deck = stone(box(2.8, 2.4, 0.52, at=(0, 0, 0.26)) | bevel("top_rim", 0.03))
+buttress_l = stone_trim(box(0.46, 2.48, 0.62, at=(-1.18, 0, 0.31)) | bevel("all", 0.025))
+buttress_r = stone_trim(box(0.46, 2.48, 0.62, at=(1.18, 0, 0.31)) | bevel("all", 0.025))
+
+# 5 Front Stone Steps
+step_1 = stone(box(1.92, 0.26, 0.11, at=(0, -1.78, 0.055)) | bevel("top_rim", 0.015))
+step_2 = stone(box(1.92, 0.26, 0.21, at=(0, -1.56, 0.105)) | bevel("top_rim", 0.015))
+step_3 = stone(box(1.92, 0.26, 0.31, at=(0, -1.34, 0.155)) | bevel("top_rim", 0.015))
+step_4 = stone(box(1.92, 0.26, 0.41, at=(0, -1.12, 0.205)) | bevel("top_rim", 0.015))
+step_5 = stone(box(1.92, 0.26, 0.50, at=(0, -0.90, 0.25)) | bevel("top_rim", 0.015))
+
+# 2. 4 Stone Column Plinths
+col_base_fl = stone_trim(box(0.36, 0.36, 0.48, at=(-1.05, -0.88, 0.76)) | bevel("top_rim", 0.02))
+col_base_fr = stone_trim(box(0.36, 0.36, 0.48, at=(1.05, -0.88, 0.76)) | bevel("top_rim", 0.02))
+col_base_bl = stone_trim(box(0.36, 0.36, 0.48, at=(-1.05, 0.92, 0.76)) | bevel("top_rim", 0.02))
+col_base_br = stone_trim(box(0.36, 0.36, 0.48, at=(1.05, 0.92, 0.76)) | bevel("top_rim", 0.02))
+
+# 3. 4 Wooden Pillars
+pillar_fl = wood_red(cyl(0.11, 1.85, segs=16, at=(-1.05, -0.88, 1.92)))
+pillar_fr = wood_red(cyl(0.11, 1.85, segs=16, at=(1.05, -0.88, 1.92)))
+pillar_bl = wood_red(cyl(0.11, 1.85, segs=16, at=(-1.05, 0.92, 1.92)))
+pillar_br = wood_red(cyl(0.11, 1.85, segs=16, at=(1.05, 0.92, 1.92)))
+
+# 4. Wooden Railings (Left, Right, Back)
+rail_top_l = wood_red(box(0.09, 1.65, 0.07, at=(-1.05, 0.02, 1.02)) | bevel("all", 0.01))
+rail_bot_l = wood_red(box(0.08, 1.65, 0.06, at=(-1.05, 0.02, 0.60)))
+balusters_l = wood_dark(box(0.05, 0.05, 0.38, at=[(-1.05, -0.62 + i * 0.21, 0.81) for i in range(7)]))
+
+rail_top_r = wood_red(box(0.09, 1.65, 0.07, at=(1.05, 0.02, 1.02)) | bevel("all", 0.01))
+rail_bot_r = wood_red(box(0.08, 1.65, 0.06, at=(1.05, 0.02, 0.60)))
+balusters_r = wood_dark(box(0.05, 0.05, 0.38, at=[(1.05, -0.62 + i * 0.21, 0.81) for i in range(7)]))
+
+rail_top_b = wood_red(box(1.95, 0.09, 0.07, at=(0, 0.92, 1.02)) | bevel("all", 0.01))
+rail_bot_b = wood_red(box(1.95, 0.08, 0.06, at=(0, 0.92, 0.60)))
+balusters_b = wood_dark(box(0.05, 0.05, 0.38, at=[(-0.78 + i * 0.195, 0.92, 0.81) for i in range(9)]))
+
+# 5. Upper Eave Beams & Lattice Brackets
+beam_front = wood_dark(box(2.50, 0.16, 0.18, at=(0, -0.88, 2.78)) | bevel("all", 0.015))
+beam_back = wood_dark(box(2.50, 0.16, 0.18, at=(0, 0.92, 2.78)) | bevel("all", 0.015))
+beam_left = wood_dark(box(0.18, 2.55, 0.20, at=(-1.05, 0.02, 2.86)) | bevel("all", 0.015))
+beam_right = wood_dark(box(0.18, 2.55, 0.20, at=(1.05, 0.02, 2.86)) | bevel("all", 0.015))
+
+# Side Gable Lattice & Rafters
+lattice_l = wood_dark(box(0.06, 0.06, 0.42, at=[(-1.05, -0.45 + i * 0.22, 3.05) for i in range(5)]))
+lattice_r = wood_dark(box(0.06, 0.06, 0.42, at=[(1.05, -0.45 + i * 0.22, 3.05) for i in range(5)]))
+
+# 6. Upturned Roof Ridge Beam & Curved Gable Rafters
+ridge_beam = wood_red(
+  box(3.35, 0.16, 0.22)
+  | deform("bend", axis=x, angle=14, subdivs=12)
+  | move(0, 0.02, 3.55)
+  | bevel("all", 0.012)
+)
+
+eave_rafter_fl = wood_red(box(0.15, 1.55, 0.16) | bevel("all", 0.012) | rot(26, 0, 0) | move(-1.12, -0.64, 3.16))
+eave_rafter_bl = wood_red(box(0.15, 1.55, 0.16) | bevel("all", 0.012) | rot(-26, 0, 0) | move(-1.12, 0.68, 3.16))
+eave_rafter_fr = wood_red(box(0.15, 1.55, 0.16) | bevel("all", 0.012) | rot(26, 0, 0) | move(1.12, -0.64, 3.16))
+eave_rafter_br = wood_red(box(0.15, 1.55, 0.16) | bevel("all", 0.012) | rot(-26, 0, 0) | move(1.12, 0.68, 3.16))
+
+# 7. Curved Tiled Roof Deck + Rows of Cylindrical Slate Tiles
+roof_deck_f = wood_dark(box(2.58, 1.50, 0.10) | rot(26, 0, 0) | move(0, -0.64, 3.16))
+roof_deck_b = wood_dark(box(2.58, 1.50, 0.10) | rot(-26, 0, 0) | move(0, 0.68, 3.16))
+
+tiles_front = tile_slate(
+  cyl(0.075, 1.54, segs=12, axis=y, at=[(-1.14 + i * 0.19, 0, 0.06) for i in range(13)])
+  | rot(26, 0, 0)
+  | move(0, -0.64, 3.16)
+)
+tiles_back = tile_slate(
+  cyl(0.075, 1.54, segs=12, axis=y, at=[(-1.14 + i * 0.19, 0, 0.06) for i in range(13)])
+  | rot(-26, 0, 0)
+  | move(0, 0.68, 3.16)
+)
+
+# 8. Hanging Bronze Bell on Front-Left Eave
+bell_cord = wood_dark(cyl(0.012, 0.24, segs=8, at=(-1.22, -1.24, 2.70)))
+bell_body = bronze_bell(
+  revolve([(0.01, 0.22), (0.055, 0.18), (0.07, 0.06), (0.095, 0.0), (0.075, 0.0), (0.06, 0.06), (0.01, 0.16)], segs=16)
+  | move(-1.22, -1.24, 2.38)
+)

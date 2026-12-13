@@ -1,0 +1,154 @@
+# 4-Key Mechanical Macro Pad + OLED Display ("happy new year! / 2026")
+# Units: mm (Z-up, front facing -Y)
+units("mm")
+
+# --- 1. Upper OLED Display Module ---
+disp_w = 104.0
+disp_d = 18.0
+disp_h = 34.0
+disp_z = 66.0
+
+_disp_cut = box(86.0, 10.0, 20.0) | bevel(all, 3.0, segs=2)
+display_housing = box(disp_w, disp_d, disp_h)
+  | bevel(all, 4.0, segs=3)
+  | cut(_disp_cut, at=(0, -8.0, 0))
+  | move(0, 0, disp_z)
+  | mat("brushed_alu", color=(0.52, 0.53, 0.55), metallic=0.82, roughness=0.32)
+
+oled_screen = box(86.0, 4.0, 20.0)
+  | bevel(all, 2.0, segs=2)
+  | move(0, -5.5, disp_z)
+  | mat("oled_black", color=(0.08, 0.09, 0.10), metallic=0.10, roughness=0.15)
+
+# Typed OLED words (start slightly recessed at y=-5.0 inside screen, pop out to y=-8.0 when typed)
+oled_word_1 = text3d("happy", height=5.0, depth=1.2)
+  | rot(90, 0, 0)
+  | move(-26.0, -4.8, disp_z - 2.2)
+  | mat("oled_white", color=(0.94, 0.96, 0.98), emissive=(0.85, 0.90, 0.95), emissive_strength=0.45, roughness=0.25)
+
+oled_word_2 = text3d("new", height=5.0, depth=1.2)
+  | rot(90, 0, 0)
+  | move(-4.5, -4.8, disp_z - 2.2)
+  | mat("oled_white", color=(0.94, 0.96, 0.98), emissive=(0.85, 0.90, 0.95), emissive_strength=0.45, roughness=0.25)
+
+oled_word_3 = text3d("year", height=5.0, depth=1.2)
+  | rot(90, 0, 0)
+  | move(14.5, -4.8, disp_z - 2.2)
+  | mat("oled_white", color=(0.94, 0.96, 0.98), emissive=(0.85, 0.90, 0.95), emissive_strength=0.45, roughness=0.25)
+
+oled_bang = box(1.2, 1.2, 3.6, at=(27.5, -4.8, disp_z + 0.8))
+  | add(box(1.2, 1.2, 1.2, at=(27.5, -4.8, disp_z - 2.0)))
+  | mat("oled_white", color=(0.94, 0.96, 0.98), emissive=(0.85, 0.90, 0.95), emissive_strength=0.45, roughness=0.25)
+
+_smile_arc = arc_tube(center=(0.0, 0.0, -0.2), rx=1.4, rz=1.1, start=200, end=340, r=0.38)
+_smile_eye = cyl(0.45, 1.0, segs=12, axis=y)
+
+oled_smiley = torus(3.0, 0.45, segs=20, rings=10)
+  | rot(90, 0, 0)
+  | add(_smile_eye, at=(-1.0, 0.0,  0.9))
+  | add(_smile_eye, at=( 1.0, 0.0,  0.9))
+  | add(_smile_arc)
+  | move(34.5, -4.8, disp_z)
+  | mat("oled_white", color=(0.94, 0.96, 0.98), emissive=(0.85, 0.90, 0.95), emissive_strength=0.45, roughness=0.25)
+
+oled_cursor = box(1.4, 1.2, 6.2, at=(-38.0, -7.8, disp_z))
+  | mat("cursor_green", color=(0.35, 0.98, 0.55), emissive=(0.25, 0.95, 0.45), emissive_strength=1.2, roughness=0.20)
+
+# Front & back corner screws on display module
+_disp_screw_pts = [
+  (-45.5, -disp_d / 2.0, disp_z - 11.5), (45.5, -disp_d / 2.0, disp_z - 11.5),
+  (-45.5, -disp_d / 2.0, disp_z + 11.5), (45.5, -disp_d / 2.0, disp_z + 11.5),
+  (-45.5,  disp_d / 2.0, disp_z - 11.5), (45.5,  disp_d / 2.0, disp_z - 11.5),
+  (-45.5,  disp_d / 2.0, disp_z + 11.5), (45.5,  disp_d / 2.0, disp_z + 11.5)
+]
+display_screws = cyl(1.8, 2.0, segs=12, axis=y, at=_disp_screw_pts)
+  | mat("steel_screw", color=(0.74, 0.76, 0.78), metallic=0.90, roughness=0.22)
+
+# Rear cable boss on upper display (right of center in BACK VIEW = -X, +Y)
+rear_cable_boss = cyl(4.5, 10.0, segs=16, at=(-26.0, disp_d / 2.0 + 1.5, disp_z - 2.0))
+  | bevel(all, 1.5, segs=2)
+  | mat("brushed_alu", color=(0.52, 0.53, 0.55), metallic=0.82, roughness=0.32)
+
+# --- 2. Lower Angled 4-Key Keypad Module ---
+kp_w = 104.0
+kp_d = 22.0
+kp_h = 34.0
+kp_y = -6.0
+kp_z = 22.0
+kp_tilt = -24.0
+
+_kp_cut = box(86.0, 12.0, 22.0) | bevel(all, 3.0, segs=2)
+keypad_housing = box(kp_w, kp_d, kp_h)
+  | bevel(all, 4.0, segs=3)
+  | cut(_kp_cut, at=(0, -8.0, 0))
+  | cut(box(8.0, 10.0, 3.5, at=(kp_w / 2.0 - 2.0, 0, 0)))
+  | rot(kp_tilt, 0, 0)
+  | move(0, kp_y, kp_z)
+  | mat("brushed_alu", color=(0.52, 0.53, 0.55), metallic=0.82, roughness=0.32)
+
+_kp_screw_pts = [
+  (-45.5, -kp_d / 2.0, -11.5), (45.5, -kp_d / 2.0, -11.5),
+  (-45.5, -kp_d / 2.0,  11.5), (45.5, -kp_d / 2.0,  11.5),
+  (-45.5,  kp_d / 2.0, -11.5), (45.5,  kp_d / 2.0, -11.5),
+  (-45.5,  kp_d / 2.0,  11.5), (45.5,  kp_d / 2.0,  11.5)
+]
+keypad_screws = cyl(1.8, 2.0, segs=12, axis=y, at=_kp_screw_pts)
+  | rot(kp_tilt, 0, 0)
+  | move(0, kp_y, kp_z)
+  | mat("steel_screw", color=(0.74, 0.76, 0.78), metallic=0.90, roughness=0.22)
+
+# --- 3. Four Sculpted Keycaps ("2", "0", "2", "6") ---
+def make_keycap(kx) = loft([
+  (-8.0, [(-9.5, -9.5), (9.5, -9.5), (9.5, 9.5), (-9.5, 9.5)]),
+  ( 4.5, [(-7.5, -7.5), (7.5, -7.5), (7.5, 7.5), (-7.5, 7.5)])
+], segs=16)
+  | bevel(all, 1.8, segs=2)
+  | rot(90 + kp_tilt, 0, 0)
+  | move(kx, kp_y - 9.0, kp_z + 2.5)
+
+kx_list = [-30.0, -10.0, 10.0, 30.0]
+
+keycap_2a = make_keycap(-30.0) | mat("key_green",  color=(0.48, 0.80, 0.22), roughness=0.32)
+keycap_0  = make_keycap(-10.0) | mat("key_purple", color=(0.76, 0.36, 0.76), roughness=0.32)
+keycap_2b = make_keycap( 10.0) | mat("key_green",  color=(0.48, 0.80, 0.22), roughness=0.32)
+keycap_6  = make_keycap( 30.0) | mat("key_orange", color=(0.92, 0.56, 0.14), roughness=0.32)
+
+def make_legend(ch, kx) = text3d(ch, height=8.5, depth=1.2)
+  | rot(90 + kp_tilt, 0, 0)
+  | move(kx, kp_y - 14.2, kp_z + 1.2)
+  | mat("legend_dark", color=(0.12, 0.12, 0.14), roughness=0.35)
+
+legend_2a = make_legend("2", -30.0)
+legend_0  = make_legend("0", -10.0)
+legend_2b = make_legend("2",  10.0)
+legend_6  = make_legend("6",  30.0)
+
+# --- 4. Amber Flex Ribbon Cable (connects keypad back to display back) ---
+ribbon_cable = box(24.0, 1.8, 32.0)
+  | move(0, 8.5, 44.0)
+  | mat("flex_amber", color=(0.78, 0.50, 0.18), metallic=0.25, roughness=0.35)
+
+# --- 5. Purple USB-C Plug (Left Side -X) + Braided Loop Cable ---
+usb_plug = box(14.0, 12.0, 7.0)
+  | bevel(all, 1.5, segs=2)
+  | rot(kp_tilt, 0, 0)
+  | move(-kp_w / 2.0 - 6.0, kp_y, kp_z)
+  | mat("plug_purple", color=(0.64, 0.28, 0.62), roughness=0.35)
+
+braided_cable = tube([
+  (-kp_w / 2.0 - 11.0, kp_y, kp_z),
+  (-64.0,  -4.0, 18.0),
+  (-66.0,   2.0,  8.0),
+  (-52.0,   8.0,  0.0),
+  (-20.0,  12.0, -3.0),
+  ( 20.0,  12.0, -2.0),
+  ( 52.0,  10.0,  8.0),
+  ( 64.0,   6.0, 30.0),
+  ( 60.0,   6.0, 62.0),
+  ( 42.0,  10.0, 88.0),
+  ( 10.0,  12.0, 96.0),
+  (-18.0,  12.0, 88.0),
+  (-26.0,  11.0, 76.0),
+  (-26.0, disp_d / 2.0 + 1.5, disp_z + 2.0)
+], r=2.2)
+  | mat("braid_dark", color=(0.18, 0.19, 0.21), roughness=0.65)

@@ -1,0 +1,51 @@
+# Sci-Fi Blaster Pistol (6-View Technical Sheet)
+# Cream receiver, orange hollow muzzle, top dual-lens scope, angled ribbed grip, trigger & rear block
+
+def cream(p) = p | mat("cream_body", color=(0.91, 0.89, 0.82), metallic=0.10, roughness=0.40)
+def dark_steel(p) = p | mat("dark_steel", color=(0.22, 0.24, 0.27), metallic=0.65, roughness=0.44)
+def gunmetal(p) = p | mat("gunmetal", color=(0.30, 0.33, 0.36), metallic=0.72, roughness=0.38)
+def orange(p) = p | mat("safety_orange", color=(0.90, 0.42, 0.14), metallic=0.18, roughness=0.38)
+def scope_lens_f(p) = p | mat("scope_lens_front", color=(0.94, 0.46, 0.14), metallic=0.1, roughness=0.15, emissive=(0.8, 0.35, 0.08), emissive_strength=0.6)
+def scope_lens_b(p) = p | mat("scope_lens_back", color=(0.24, 0.34, 0.42), metallic=0.3, roughness=0.15)
+
+# 1. Main Cream Receiver Body (pointing along -Y front to +Y rear)
+receiver = cream(box(0.28, 1.08, 0.36, at=(0, 0.0, 0.68)) | bevel("all", 0.045))
+top_rail_front = cream(box(0.14, 0.28, 0.06, at=(0, -0.34, 0.87)) | bevel("all", 0.015))
+front_sight = dark_steel(box(0.05, 0.08, 0.05, at=(0, -0.22, 0.90)))
+
+# Side Dark Trim Bars & 3 Cooling Vent Slits
+side_bar_l = dark_steel(box(0.03, 0.40, 0.09, at=(-0.145, 0.02, 0.68)) | bevel("all", 0.008))
+side_bar_r = dark_steel(box(0.03, 0.40, 0.09, at=(0.145, 0.02, 0.68)) | bevel("all", 0.008))
+vents_l = dark_steel(box(0.02, 0.025, 0.11, at=[(-0.145, -0.26 - i * 0.055, 0.68) for i in range(3)]))
+vents_r = dark_steel(box(0.02, 0.025, 0.11, at=[(0.145, -0.26 - i * 0.055, 0.68) for i in range(3)]))
+
+# 2. Hollow Orange Tapered Muzzle & Inner Bore (-Y Front)
+muzzle_outer = orange(
+  pipe(0.13, 0.075, 0.26, segs=24)
+  | rot(90, 0, 0)
+  | move(0, -0.64, 0.68)
+)
+muzzle_collar = orange(cyl(0.14, 0.06, segs=24, axis=y, at=(0, -0.54, 0.68)) | bevel("outer_rim", 0.015))
+
+# 3. Rear Dark Breech Block + Button (+Y Back)
+rear_block = dark_steel(box(0.24, 0.20, 0.30, at=(0, 0.58, 0.68)) | bevel("all", 0.03))
+rear_btn = gunmetal(cyl(0.05, 0.04, segs=16, axis=y, at=(0, 0.69, 0.68)) | bevel("outer_rim", 0.01))
+
+# 4. Top Dual-Lens Cylindrical Scope
+scope_mount_f = dark_steel(box(0.10, 0.09, 0.10, at=(0, -0.02, 0.89)))
+scope_mount_b = dark_steel(box(0.10, 0.09, 0.10, at=(0, 0.34, 0.89)))
+scope_tube = gunmetal(cyl(0.085, 0.54, segs=24, axis=y, at=(0, 0.16, 1.00)))
+scope_bell_f = dark_steel(cyl(0.12, 0.20, segs=24, axis=y, at=(0, -0.06, 1.00)) | bevel("outer_rim", 0.02))
+scope_bell_b = dark_steel(cyl(0.10, 0.14, segs=24, axis=y, at=(0, 0.38, 1.00)) | bevel("outer_rim", 0.015))
+lens_front = scope_lens_f(cyl(0.085, 0.02, segs=20, axis=y, at=(0, -0.16, 1.00)))
+lens_back = scope_lens_b(cyl(0.072, 0.02, segs=20, axis=y, at=(0, 0.45, 1.00)))
+
+# 5. Angled Ribbed Grip, Base Cap, Trigger Guard, Orange Trigger & Under-Rail
+grip_core = dark_steel(box(0.22, 0.24, 0.56) | bevel("all", 0.03) | rot(-16, 0, 0) | move(0, 0.32, 0.30))
+grip_ribs = gunmetal(box(0.23, 0.22, 0.028) | rot(-16, 0, 0) | move(0, 0.32, 0.22) | array(5, (0, 0.015, 0.055)))
+grip_base = gunmetal(box(0.24, 0.25, 0.07) | bevel("all", 0.015) | rot(-16, 0, 0) | move(0, 0.34, 0.03))
+
+trigger_guard_bot = cream(box(0.11, 0.34, 0.05, at=(0, 0.02, 0.32)) | bevel("all", 0.012))
+trigger_guard_front = cream(box(0.11, 0.05, 0.22, at=(0, -0.14, 0.42)) | bevel("all", 0.012))
+trigger = orange(box(0.05, 0.08, 0.14) | bevel("all", 0.015) | rot(22, 0, 0) | move(0, 0.06, 0.44))
+under_mag = dark_steel(box(0.18, 0.18, 0.12, at=(0, -0.22, 0.46)) | bevel("all", 0.02))

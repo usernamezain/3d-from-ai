@@ -1,0 +1,131 @@
+# Stylized Retro Desktop Computer + Mouse + Potted Plant
+# Units: mm (Z-up, front facing -Y)
+units("mm")
+
+# --- 1. Desktop PC Base ---
+pc_w = 230.0
+pc_d = 210.0
+pc_h = 58.0
+
+_vent = box(14.0, 6.0, 22.0) | bevel(all, 2.0, segs=2)
+_vents = [(-115.0, -42.0, 29.0), (-115.0, -24.0, 29.0), (-115.0, -6.0, 29.0)]
+
+pc_body = box(pc_w, pc_d - 36.0, pc_h, at=(0, 18.0, pc_h / 2.0))
+  | bevel(all, 6.0, segs=3)
+  | cut(_vent, at=_vents)
+  | mat("pc_cream", color=(0.88, 0.85, 0.78), roughness=0.42)
+
+pc_front = box(pc_w, 42.0, pc_h, at=(0, -pc_d / 2.0 + 21.0, pc_h / 2.0))
+  | bevel(all, 6.0, segs=3)
+  | mat("pc_front_grey", color=(0.76, 0.73, 0.67), roughness=0.45)
+
+pc_screw = cyl(3.2, 4.0, segs=16, axis=x, at=(-pc_w / 2.0, -72.0, 13.0))
+  | mat("metal_screw", color=(0.72, 0.74, 0.78), metallic=0.85, roughness=0.25)
+
+floppy_bezel = box(62.0, 8.0, 20.0, at=(56.0, -pc_d / 2.0 - 1.0, 34.0))
+  | bevel(all, 1.5, segs=2)
+  | cut(box(44.0, 10.0, 4.5, at=(50.0, -pc_d / 2.0 - 3.0, 34.0)))
+  | mat("pc_cream", color=(0.90, 0.87, 0.81), roughness=0.40)
+
+floppy_btn = box(8.0, 6.0, 5.0, at=(78.0, -pc_d / 2.0 - 2.5, 34.0))
+  | bevel(all, 0.8, segs=1)
+  | mat("eject_red", color=(0.88, 0.16, 0.12), roughness=0.35)
+
+# --- 2. Monitor Stand ---
+stand_pad = box(136.0, 126.0, 14.0, at=(0, 4.0, pc_h + 7.0))
+  | bevel(all, 5.0, segs=3)
+  | mat("pc_cream", color=(0.88, 0.85, 0.78), roughness=0.42)
+
+stand_neck = cyl(34.0, 20.0, segs=32, at=(0, 8.0, pc_h + 18.0))
+  | mat("pc_front_grey", color=(0.76, 0.73, 0.67), roughness=0.45)
+
+# --- 3. Retro CRT Monitor (tilted slightly upward) ---
+mon_z = pc_h + 98.0
+mon_y = 6.0
+tilt = -12.0
+
+_cutout = box(132.0, 50.0, 96.0) | bevel(all, 9.0, segs=3)
+monitor_bezel = box(178.0, 66.0, 144.0)
+  | bevel(all, 9.0, segs=3)
+  | cut(_cutout, at=(0, -18.0, 0))
+  | rot(tilt, 0, 0)
+  | move(0, mon_y - 24.0, mon_z)
+  | mat("pc_cream", color=(0.90, 0.87, 0.81), roughness=0.38)
+
+_rear_loft = loft([
+  (-34.0, [(-78.0, -60.0), (78.0, -60.0), (78.0, 60.0), (-78.0, 60.0)]),
+  ( 36.0, [(-60.0, -44.0), (60.0, -44.0), (60.0, 44.0), (-60.0, 44.0)])
+], segs=24)
+monitor_rear = _rear_loft
+  | rot(-90 + tilt, 0, 0)
+  | bevel(all, 5.5, segs=2)
+  | move(0, mon_y + 38.0, mon_z + 10.0)
+  | mat("pc_rear_beige", color=(0.78, 0.75, 0.69), roughness=0.45)
+
+screen = box(136.0, 16.0, 100.0)
+  | bevel(all, 5.0, segs=2)
+  | rot(tilt, 0, 0)
+  | move(0, mon_y - 22.0, mon_z)
+  | mat("crt_glass", color=(0.06, 0.07, 0.08), metallic=0.15, roughness=0.12)
+
+_eye = cyl(6.5, 10.0, segs=20, axis=y)
+  | scale(1.0, 1.0, 2.2)
+  | bevel(all, 0.9, segs=2)
+
+eye_left = _eye
+  | rot(tilt, 0, 0)
+  | move(-18.0, mon_y - 31.0, mon_z + 2.0)
+  | mat("glow_green", color=(0.15, 1.0, 0.2), emissive=(0.15, 1.0, 0.2), emissive_strength=2.5, roughness=0.2)
+
+eye_right = _eye
+  | rot(tilt, 0, 0)
+  | move(18.0, mon_y - 31.0, mon_z + 2.0)
+  | mat("glow_green", color=(0.15, 1.0, 0.2), emissive=(0.15, 1.0, 0.2), emissive_strength=2.5, roughness=0.2)
+
+# --- 4. Retro Mouse + Smooth S-Curve Cable ---
+mouse_x = 172.0
+mouse_y = -82.0
+
+mouse_body = sphere(36.0, segs=32, rings=18)
+  | scale(0.62, 1.0, 0.60)
+  | cut(box(80.0, 90.0, 30.0, at=(0, 0, -15.0)))
+  | cut(box(60.0, 1.8, 12.0, at=(0, -8.0, 22.0)))
+  | move(mouse_x, mouse_y, 0.0)
+  | mat("pc_cream", color=(0.90, 0.87, 0.81), roughness=0.36)
+
+mouse_cable = tube([
+  (pc_w / 2.0 - 2.0, 20.0, 14.0),
+  (138.0, 20.0, 4.0),
+  (156.0, 10.0, 2.2),
+  (174.0, -6.0, 2.2),
+  (180.0, -24.0, 2.2),
+  (174.0, -38.0, 2.5),
+  (172.0, -52.0, 4.5)
+], r=2.0)
+  | mat("cable_cream", color=(0.86, 0.83, 0.77), roughness=0.45)
+
+# --- 5. Small Potted Plant (perky upward leaves) ---
+plant_x = 178.0
+plant_y = 58.0
+
+_pot_outer = sphere(32.0, segs=32, rings=20)
+  | cut(box(80.0, 80.0, 30.0, at=(0, 0, -34.0)))
+  | cut(box(80.0, 80.0, 30.0, at=(0, 0,  34.0)))
+  | cut(cyl(20.0, 30.0, segs=24, at=(0, 0, 18.0)))
+pot = _pot_outer
+  | move(plant_x, plant_y, 19.0)
+  | mat("pot_white", color=(0.95, 0.95, 0.94), roughness=0.22)
+
+soil = cyl(19.5, 8.0, segs=24, at=(plant_x, plant_y, 32.0))
+  | mat("soil_dark", color=(0.18, 0.12, 0.08), roughness=0.85)
+
+_leaf_shape = sphere(14.0, segs=20, rings=12)
+  | scale(0.75, 1.65, 0.22)
+  | rot(-30, 0, 0)
+  | move(0, -16.0, 14.0)
+
+leaf_1 = _leaf_shape | rot(0, 0,   0) | move(plant_x, plant_y, 34.0) | mat("leaf_green", color=(0.16, 0.65, 0.14), roughness=0.38)
+leaf_2 = _leaf_shape | rot(0, 0,  90) | move(plant_x, plant_y, 34.0) | mat("leaf_green", color=(0.18, 0.70, 0.16), roughness=0.38)
+leaf_3 = _leaf_shape | rot(0, 0, 180) | move(plant_x, plant_y, 34.0) | mat("leaf_green", color=(0.15, 0.62, 0.13), roughness=0.38)
+leaf_4 = _leaf_shape | rot(0, 0, 270) | move(plant_x, plant_y, 34.0) | mat("leaf_green", color=(0.17, 0.68, 0.15), roughness=0.38)
+leaf_5 = _leaf_shape | scale(0.82, 0.82, 0.82) | rot(-18, 0, 45) | move(plant_x, plant_y, 38.0) | mat("leaf_green", color=(0.20, 0.74, 0.18), roughness=0.35)

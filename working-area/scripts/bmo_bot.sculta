@@ -1,0 +1,48 @@
+# BMO Bot — Flush limbs, C-claw hands, D-pad, triangle/circle buttons
+def mint_teal(p) = p | mat("mint_teal", color=(0.45, 0.76, 0.69), metallic=0.05, roughness=0.45)
+def screen_mint(p) = p | mat("screen_mint", color=(0.78, 0.88, 0.81), metallic=0.02, roughness=0.30)
+def grey_limb(p) = p | mat("grey_limb", color=(0.56, 0.62, 0.65), metallic=0.10, roughness=0.52)
+def dark_ui(p) = p | mat("dark_ui", color=(0.22, 0.20, 0.20), metallic=0.2, roughness=0.45)
+def yellow_btn(p) = p | mat("yellow_btn", color=(0.94, 0.82, 0.24), metallic=0.05, roughness=0.35)
+def red_btn(p) = p | mat("red_btn", color=(0.82, 0.20, 0.20), metallic=0.05, roughness=0.35)
+def blue_btn(p) = p | mat("blue_btn", color=(0.24, 0.56, 0.86), metallic=0.05, roughness=0.35)
+def green_btn(p) = p | mat("green_btn", color=(0.48, 0.78, 0.28), metallic=0.05, roughness=0.35)
+def navy_btn(p) = p | mat("navy_btn", color=(0.22, 0.28, 0.56), metallic=0.05, roughness=0.35)
+
+# Main Rounded Mint-Teal Body with Recessed Screen Cavity
+body = mint_teal(
+  box(0.92, 0.62, 1.32, at=(0, 0, 0.90))
+  | bevel("all", 0.06)
+  | cut(box(0.72, 0.14, 0.50, at=(0, -0.28, 1.20)))
+)
+screen = screen_mint(box(0.70, 0.06, 0.48, at=(0, -0.23, 1.20)) | bevel("all", 0.02))
+
+# Cute ':)' Face
+eye_l = dark_ui(sphere(0.025, segs=10, rings=8) | move(-0.14, -0.26, 1.23))
+eye_r = dark_ui(sphere(0.025, segs=10, rings=8) | move(0.14, -0.26, 1.23))
+smile = dark_ui(arc_tube(center=(0, 0, 0), rx=0.065, rz=0.055, start=200, end=340, r=0.015) | move(0, -0.26, 1.20))
+
+# Disc Slot & Front Buttons
+disc_slot = dark_ui(box(0.38, 0.04, 0.04, at=(-0.10, -0.31, 0.86)))
+top_dot = navy_btn(cyl(0.032, 0.04, segs=14, axis=y, at=(0.24, -0.31, 0.86)))
+
+dpad_h = yellow_btn(box(0.18, 0.05, 0.06, at=(-0.22, -0.31, 0.62)) | bevel("all", 0.008))
+dpad_v = yellow_btn(box(0.06, 0.05, 0.18, at=(-0.22, -0.31, 0.62)) | bevel("all", 0.008))
+pill_1 = navy_btn(box(0.09, 0.04, 0.03, at=(-0.28, -0.31, 0.42)) | bevel("all", 0.006))
+pill_2 = navy_btn(box(0.09, 0.04, 0.03, at=(-0.14, -0.31, 0.42)) | bevel("all", 0.006))
+
+btn_red = red_btn(cyl(0.075, 0.05, segs=20, axis=y, at=(0.18, -0.31, 0.50)) | bevel("outer_rim", 0.01))
+btn_green = green_btn(cyl(0.048, 0.05, segs=18, axis=y, at=(0.30, -0.31, 0.64)) | bevel("outer_rim", 0.008))
+btn_tri = blue_btn(cone(0.058, 0.058, 0.05, segs=3) | rot(90, 0, 0) | move(0.14, -0.31, 0.68))
+
+# Curved Grey Arms & C-Claw Hands (solidly socketed into body & wrists)
+arm_l = grey_limb(tube([(-0.42, 0, 0.82), (-0.56, 0, 0.68), (-0.60, 0, 0.47)], r=0.055))
+arm_r = grey_limb(tube([(0.42, 0, 0.82), (0.56, 0, 0.68), (0.60, 0, 0.47)], r=0.055))
+hand_l = grey_limb(arc_tube(center=(0, 0, 0), rx=0.065, rz=0.065, start=35, end=325, r=0.028) | move(-0.60, 0, 0.42))
+hand_r = grey_limb(arc_tube(center=(0, 0, 0), rx=0.065, rz=0.065, start=-145, end=145, r=0.028) | move(0.60, 0, 0.42))
+
+# Stubby Grey Legs & Feet (overlapping body base)
+leg_l = grey_limb(cyl(0.075, 0.26, segs=16, at=(-0.20, 0, 0.15)))
+leg_r = grey_limb(cyl(0.075, 0.26, segs=16, at=(0.20, 0, 0.15)))
+foot_l = grey_limb(sphere(0.10, segs=14, rings=10) | scale(1.0, 1.35, 0.6) | move(-0.20, -0.04, 0.04))
+foot_r = grey_limb(sphere(0.10, segs=14, rings=10) | scale(1.0, 1.35, 0.6) | move(0.20, -0.04, 0.04))

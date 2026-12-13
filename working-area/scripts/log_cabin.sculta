@@ -1,0 +1,103 @@
+# Detailed Wooden Log Cabin (4-View Turnaround Reference)
+# Units: m (Z-up, front facing -Y)
+units("m")
+
+# --- 1. Timber Deck Plinth & Porch Steps ---
+cabin_plinth = box(4.6, 4.4, 0.26, z0=0.0, at=(0, -0.2, 0))
+  | add(box(1.9, 1.2, 0.26, z0=0.0, at=(-0.65, -2.5, 0)))
+  | add(box(1.3, 0.35, 0.14, z0=0.0, at=(-0.65, -3.15, 0)))
+  | bevel(top_rim, 0.03, segs=1)
+  | mat("walnut_base", color=(0.36, 0.22, 0.12), roughness=0.78)
+
+# --- 2. Stacked Interlocking Round Log Walls ---
+_log_x = cyl(0.15, 4.4, segs=10, axis=x)
+_log_y = cyl(0.15, 4.4, segs=10, axis=y)
+
+_wall_logs = [
+  _log_x | move(0, -1.85, 0.40 + i * 0.28) for i in range(8)
+]
+_back_logs = [
+  _log_x | move(0,  1.85, 0.40 + i * 0.28) for i in range(8)
+]
+_left_logs = [
+  _log_y | move(-1.85, 0, 0.54 + i * 0.28) for i in range(8)
+]
+_right_logs = [
+  _log_y | move( 1.85, 0, 0.54 + i * 0.28) for i in range(8)
+]
+
+# Gable triangle logs (front & back)
+_gable_f = [
+  cyl(0.14, 3.6 - i * 0.62, segs=10, axis=x, at=(0, -1.85, 2.66 + i * 0.27))
+  for i in range(5)
+]
+_gable_b = [
+  cyl(0.14, 3.6 - i * 0.62, segs=10, axis=x, at=(0,  1.85, 2.66 + i * 0.27))
+  for i in range(5)
+]
+
+cabin_logs = union(_wall_logs)
+  | add(_back_logs)
+  | add(_left_logs)
+  | add(_right_logs)
+  | add(_gable_f)
+  | add(_gable_b)
+  | mat("pine_log", color=(0.74, 0.52, 0.32), roughness=0.74)
+
+# --- 3. Steep Pitched Roof + Ridge Pole + Overhang ---
+_roof_l = box(2.85, 4.5, 0.14) | rot(0, -44, 0) | move(-1.02, 0.0, 3.38)
+_roof_r = box(2.85, 4.5, 0.14) | rot(0,  44, 0) | move( 1.02, 0.0, 3.38)
+_ridge  = cyl(0.12, 4.7, segs=10, axis=y, at=(0.0, 0.0, 4.38))
+
+cabin_roof = _roof_l
+  | add(_roof_r)
+  | add(_ridge)
+  | mat("oak_roof", color=(0.54, 0.34, 0.18), roughness=0.76)
+
+# --- 4. Front Covered Porch (Left-Front) ---
+px = -0.65
+py = -2.55
+_porch_post_l = cyl(0.10, 1.85, segs=10, z0=0.26, at=(px - 0.72, -2.95, 0.0))
+_porch_post_r = cyl(0.10, 1.85, segs=10, z0=0.26, at=(px + 0.72, -2.95, 0.0))
+_porch_rail_l = box(0.08, 0.95, 0.55, z0=0.26, at=(px - 0.72, -2.48, 0.0))
+_porch_rail_r = box(0.08, 0.95, 0.55, z0=0.26, at=(px + 0.72, -2.48, 0.0))
+
+cabin_porch_posts = _porch_post_l
+  | add(_porch_post_r)
+  | add(_porch_rail_l)
+  | add(_porch_rail_r)
+  | mat("pine_log", color=(0.74, 0.52, 0.32), roughness=0.74)
+
+cabin_porch_roof = box(1.25, 1.35, 0.10) | rot(0, -35, 0) | move(px - 0.46, py, 2.38)
+  | add(box(1.25, 1.35, 0.10) | rot(0, 35, 0) | move(px + 0.46, py, 2.38))
+  | add(cyl(0.08, 1.50, segs=8, axis=y, at=(px, py, 2.75)))
+  | mat("oak_roof", color=(0.54, 0.34, 0.18), roughness=0.76)
+
+# --- 5. Panelled Wooden Door + Framed 4-Pane Windows ---
+cabin_door = box(0.76, 0.14, 1.52, at=(px, -1.96, 1.04))
+  | add(box(0.92, 0.08, 1.62, at=(px, -1.94, 1.06)))
+  | mat("oak_door", color=(0.48, 0.29, 0.15), roughness=0.72)
+
+def win_frame_y(wx, wy, wz, ws) = box(ws, 0.12, 0.08, at=(wx, wy, wz + ws * 0.48))
+  | add(box(ws, 0.12, 0.08, at=(wx, wy, wz - ws * 0.48)))
+  | add(box(0.08, 0.12, ws, at=(wx - ws * 0.48, wy, wz)))
+  | add(box(0.08, 0.12, ws, at=(wx + ws * 0.48, wy, wz)))
+  | add(box(ws * 0.9, 0.10, 0.05, at=(wx, wy, wz)))
+  | add(box(0.05, 0.10, ws * 0.9, at=(wx, wy, wz)))
+
+def win_frame_x(wx, wy, wz, ws) = box(0.12, ws, 0.08, at=(wx, wy, wz + ws * 0.48))
+  | add(box(0.12, ws, 0.08, at=(wx, wy, wz - ws * 0.48)))
+  | add(box(0.12, 0.08, ws, at=(wx, wy - ws * 0.48, wz)))
+  | add(box(0.12, 0.08, ws, at=(wx, wy + ws * 0.48, wz)))
+  | add(box(0.10, ws * 0.9, 0.05, at=(wx, wy, wz)))
+  | add(box(0.10, 0.05, ws * 0.9, at=(wx, wy, wz)))
+
+cabin_win_frames = win_frame_y(0.88, -1.98, 1.32, 0.85)
+  | add(win_frame_y(0.0, -1.98, 3.12, 0.78))
+  | add(win_frame_x(1.98, 0.0, 1.32, 0.85))
+  | mat("trim_light", color=(0.82, 0.64, 0.42), roughness=0.70)
+
+cabin_win_glass = box(0.76, 0.06, 0.76, at=(0.88, -1.95, 1.32))
+  | add(box(0.70, 0.06, 0.70, at=(0.0, -1.95, 3.12)))
+  | add(box(0.06, 0.76, 0.76, at=(1.95, 0.0, 1.32)))
+  | mat("window_warm", color=(1.0, 0.84, 0.50), emissive=(1.0, 0.78, 0.40), emissive_strength=1.2, roughness=0.15)

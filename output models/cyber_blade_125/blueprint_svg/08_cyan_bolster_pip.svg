@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<rect width="1200" height="900" fill="#f8fafc"/>
+<rect x="20" y="20" width="1160" height="860" fill="none" stroke="#1e293b" stroke-width="2"/>
+<line x1="600" y1="20" x2="600" y2="880" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="6,4"/>
+<line x1="20" y1="450" x2="1180" y2="450" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="6,4"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker></defs>
+<text x="36.0" y="46.0" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#475569">FRONT (X-Z)</text>
+<g stroke-linejoin="round">
+<polygon points="56.80,185.62 460.54,382.54 516.80,267.18" fill="rgb(213,223,235)" stroke="rgb(213,223,235)" stroke-width="0.4"/><polygon points="56.80,185.62 516.80,267.18 113.06,70.26" fill="rgb(213,223,235)" stroke="rgb(213,223,235)" stroke-width="0.4"/></g>
+<g stroke="#334155" stroke-width="0.90" stroke-linecap="round"><line x1="56.80" y1="185.62" x2="460.54" y2="382.54"/><line x1="56.80" y1="185.62" x2="113.06" y2="70.26"/><line x1="460.54" y1="382.54" x2="516.80" y2="267.18"/><line x1="113.06" y1="70.26" x2="516.80" y2="267.18"/></g>
+<g stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"></g>
+<g stroke="#2563eb" stroke-width="1.1" fill="#2563eb" font-family="ui-monospace, Menlo, monospace" font-size="12">
+<line x1="56.8" y1="382.5" x2="56.8" y2="411.5" stroke-opacity="0.45"/>
+<line x1="516.8" y1="382.5" x2="516.8" y2="411.5" stroke-opacity="0.45"/>
+<line x1="56.8" y1="406.5" x2="516.8" y2="406.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text x="286.8" y="422.5" text-anchor="middle" stroke="none">0.029 m</text>
+<line x1="516.8" y1="70.3" x2="545.8" y2="70.3" stroke-opacity="0.45"/>
+<line x1="516.8" y1="382.5" x2="545.8" y2="382.5" stroke-opacity="0.45"/>
+<line x1="540.8" y1="70.3" x2="540.8" y2="382.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text x="548.8" y="230.4" stroke="none">0.019 m</text>
+</g>
+<text x="616.0" y="46.0" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#475569">RIGHT (Y-Z)</text>
+<g stroke-linejoin="round">
+<polygon points="636.80,86.50 1096.80,262.94 1096.80,86.50" fill="rgb(228,236,245)" stroke="rgb(228,236,245)" stroke-width="0.4"/><polygon points="636.80,86.50 636.80,262.94 1096.80,262.94" fill="rgb(228,236,245)" stroke="rgb(228,236,245)" stroke-width="0.4"/><polygon points="636.80,366.30 1096.80,366.30 1096.80,262.94" fill="rgb(191,206,221)" stroke="rgb(191,206,221)" stroke-width="0.4"/><polygon points="636.80,366.30 1096.80,262.94 636.80,262.94" fill="rgb(191,206,221)" stroke="rgb(191,206,221)" stroke-width="0.4"/></g>
+<g stroke="#334155" stroke-width="0.90" stroke-linecap="round"><line x1="636.80" y1="366.30" x2="1096.80" y2="366.30"/><line x1="636.80" y1="366.30" x2="636.80" y2="262.94"/><line x1="1096.80" y1="366.30" x2="1096.80" y2="262.94"/><line x1="636.80" y1="86.50" x2="636.80" y2="262.94"/><line x1="636.80" y1="86.50" x2="1096.80" y2="86.50"/><line x1="636.80" y1="262.94" x2="1096.80" y2="262.94"/><line x1="1096.80" y1="262.94" x2="1096.80" y2="86.50"/></g>
+<g stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"></g>
+<g stroke="#2563eb" stroke-width="1.1" fill="#2563eb" font-family="ui-monospace, Menlo, monospace" font-size="12">
+<line x1="636.8" y1="366.3" x2="636.8" y2="395.3" stroke-opacity="0.45"/>
+<line x1="1096.8" y1="366.3" x2="1096.8" y2="395.3" stroke-opacity="0.45"/>
+<line x1="636.8" y1="390.3" x2="1096.8" y2="390.3" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text x="866.8" y="406.3" text-anchor="middle" stroke="none">0.032 m</text>
+<line x1="1096.8" y1="86.5" x2="1125.8" y2="86.5" stroke-opacity="0.45"/>
+<line x1="1096.8" y1="366.3" x2="1125.8" y2="366.3" stroke-opacity="0.45"/>
+<line x1="1120.8" y1="86.5" x2="1120.8" y2="366.3" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text x="1128.8" y="230.4" stroke="none">0.019 m</text>
+</g>
+<text x="36.0" y="476.0" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#475569">TOP (X-Y)</text>
+<g stroke-linejoin="round">
+<polygon points="176.81,818.90 432.41,818.90 432.41,493.90" fill="rgb(221,230,240)" stroke="rgb(221,230,240)" stroke-width="0.4"/><polygon points="141.19,493.90 141.19,818.90 176.81,818.90" fill="rgb(175,193,212)" stroke="rgb(175,193,212)" stroke-width="0.4"/><polygon points="176.81,818.90 432.41,493.90 176.81,493.90" fill="rgb(221,230,240)" stroke="rgb(221,230,240)" stroke-width="0.4"/><polygon points="141.19,493.90 176.81,818.90 176.81,493.90" fill="rgb(175,193,212)" stroke="rgb(175,193,212)" stroke-width="0.4"/></g>
+<g stroke="#334155" stroke-width="0.90" stroke-linecap="round"><line x1="141.19" y1="818.90" x2="141.19" y2="493.90"/><line x1="141.19" y1="818.90" x2="176.81" y2="818.90"/><line x1="141.19" y1="493.90" x2="176.81" y2="493.90"/><line x1="176.81" y1="818.90" x2="432.41" y2="818.90"/><line x1="176.81" y1="818.90" x2="176.81" y2="493.90"/><line x1="432.41" y1="818.90" x2="432.41" y2="493.90"/><line x1="432.41" y1="493.90" x2="176.81" y2="493.90"/></g>
+<g stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"></g>
+<g stroke="#2563eb" stroke-width="1.1" fill="#2563eb" font-family="ui-monospace, Menlo, monospace" font-size="12">
+<line x1="141.2" y1="818.9" x2="141.2" y2="847.9" stroke-opacity="0.45"/>
+<line x1="432.4" y1="818.9" x2="432.4" y2="847.9" stroke-opacity="0.45"/>
+<line x1="141.2" y1="842.9" x2="432.4" y2="842.9" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text x="286.8" y="858.9" text-anchor="middle" stroke="none">0.029 m</text>
+<line x1="432.4" y1="493.9" x2="461.4" y2="493.9" stroke-opacity="0.45"/>
+<line x1="432.4" y1="818.9" x2="461.4" y2="818.9" stroke-opacity="0.45"/>
+<line x1="456.4" y1="493.9" x2="456.4" y2="818.9" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text x="464.4" y="660.4" stroke="none">0.032 m</text>
+</g>
+<text x="616.0" y="476.0" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#475569">ISOMETRIC 3/4</text>
+<g stroke-linejoin="round">
+<polygon points="739.81,573.31 1059.82,639.92 918.94,486.80" fill="rgb(237,243,250)" stroke="rgb(237,243,250)" stroke-width="0.4"/><polygon points="861.06,766.80 1040.19,680.29 1059.82,639.92" fill="rgb(178,195,213)" stroke="rgb(178,195,213)" stroke-width="0.4"/><polygon points="739.81,573.31 880.69,726.44 1059.82,639.92" fill="rgb(237,243,250)" stroke="rgb(237,243,250)" stroke-width="0.4"/><polygon points="861.06,766.80 1059.82,639.92 880.69,726.44" fill="rgb(178,195,213)" stroke="rgb(178,195,213)" stroke-width="0.4"/><polygon points="720.18,613.68 880.69,726.44 739.81,573.31" fill="rgb(175,193,212)" stroke="rgb(175,193,212)" stroke-width="0.4"/><polygon points="720.18,613.68 861.06,766.80 880.69,726.44" fill="rgb(175,193,212)" stroke="rgb(175,193,212)" stroke-width="0.4"/></g>
+<g stroke="#334155" stroke-width="0.90" stroke-linecap="round"><line x1="720.18" y1="613.68" x2="861.06" y2="766.80"/><line x1="720.18" y1="613.68" x2="739.81" y2="573.31"/><line x1="861.06" y1="766.80" x2="1040.19" y2="680.29"/><line x1="861.06" y1="766.80" x2="880.69" y2="726.44"/><line x1="1040.19" y1="680.29" x2="1059.82" y2="639.92"/><line x1="739.81" y1="573.31" x2="880.69" y2="726.44"/><line x1="739.81" y1="573.31" x2="918.94" y2="486.80"/><line x1="880.69" y1="726.44" x2="1059.82" y2="639.92"/><line x1="1059.82" y1="639.92" x2="918.94" y2="486.80"/></g>
+<g stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"></g>
+<g font-family="ui-monospace, Menlo, monospace">
+<rect x="615" y="795" width="555" height="75" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<line x1="615" y1="825" x2="1170" y2="825" stroke="#1e293b" stroke-width="1"/>
+<line x1="900" y1="825" x2="900" y2="870" stroke="#1e293b" stroke-width="1"/>
+<text x="628" y="815" font-size="14" font-weight="700" fill="#0f172a">PART: cyan_bolster_pip</text>
+<text x="1158" y="815" text-anchor="end" font-size="12" font-weight="700" fill="#2563eb">SCULTA v0.4.6 CAD</text>
+<text x="628" y="844" font-size="11" fill="#334155">SIZE: 0.029 x 0.032 x 0.019 m</text>
+<text x="628" y="861" font-size="11" fill="#334155">VOL:  0.0000 m^3  |  GENUS: 0</text>
+<text x="912" y="844" font-size="11" fill="#334155">MESH: V=8 F=6</text>
+<text x="912" y="861" font-size="11" font-weight="700" fill="#059669">WATERTIGHT (NM=0)</text>
+</g>
+</svg>

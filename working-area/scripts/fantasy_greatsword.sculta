@@ -1,0 +1,67 @@
+# Fantasy Greatsword v2 — Seamless Sculpted Edition
+# Zero crossing primitives, zero gaps, unified contoured silhouettes & smooth bevels
+
+def edge_silver(p) = p | mat("edge_silver", color=(0.84, 0.83, 0.80), metallic=0.86, roughness=0.25)
+def spine_dark(p) = p | mat("spine_dark", color=(0.25, 0.27, 0.30), metallic=0.72, roughness=0.42)
+def leather(p) = p | mat("leather_wrap", color=(0.43, 0.33, 0.28), metallic=0.04, roughness=0.76)
+def hilt_red(p) = p | mat("hilt_red", color=(0.60, 0.26, 0.24), metallic=0.05, roughness=0.70)
+def gold(p) = p | mat("guard_gold", color=(0.82, 0.66, 0.30), metallic=0.80, roughness=0.30)
+def horn_steel(p) = p | mat("horn_steel", color=(0.58, 0.61, 0.64), metallic=0.82, roughness=0.32)
+
+# 1. Unified Sculpted Silver Cutting Edge (razor-sharp taper via blade2d)
+blade_edge = edge_silver(
+  blade2d([
+    (-0.02, 0.00), (0.04, 0.06), (0.14, 0.26),
+    (0.18, 0.56), (0.14, 0.61), (0.19, 0.65),
+    (0.21, 0.96), (0.16, 1.01), (0.22, 1.06),
+    (0.23, 1.32), (0.18, 1.36), (0.23, 1.41),
+    (0.23, 1.60), (0.29, 1.67), (0.21, 1.68),
+    (0.19, 1.98), (-0.06, 1.98), (-0.06, 0.14)
+  ], 0.056, 0.004)
+  | rot(90, 0, 0)
+)
+
+# 2. Unified Contoured Charcoal Spine (with jagged inner teeth & lower quillon in one clean piece)
+blade_spine = spine_dark(
+  extrude2d([
+    (-0.14, 0.16), (-0.02, 0.16), (0.00, 0.88),
+    (0.05, 0.96), (0.00, 1.02), (0.02, 1.36),
+    (0.08, 1.44), (0.02, 1.50), (0.08, 1.98),
+    (-0.19, 1.98), (-0.21, 1.88), (-0.34, 1.78),
+    (-0.20, 1.70), (-0.22, 1.30), (-0.19, 0.80)
+  ], -0.042, 0.042)
+  | bevel("all", 0.014)
+  | rot(90, 0, 0)
+)
+spine_rivets = horn_steel(cyl(0.018, 0.095, segs=12, axis=y, at=[(-0.09, 0, 1.54), (-0.01, 0, 1.52)]))
+
+# 3. Tightly Fitted Criss-Crossed Leather Wraps (seamless wrap_band hugging blade)
+wrap_low_1 = leather(wrap_band(0.205, 0.058, 0.068, 0.014, 40) | rot(0, 14, 0) | move(-0.01, 0, 0.34))
+wrap_low_2 = leather(wrap_band(0.215, 0.058, 0.065, 0.014, 40) | rot(0, -14, 0) | move(0.00, 0, 0.44))
+
+wrap_up_1 = leather(wrap_band(0.255, 0.062, 0.078, 0.015, 44) | rot(0, -18, 0) | move(-0.01, 0, 1.76))
+wrap_up_2 = leather(wrap_band(0.255, 0.062, 0.078, 0.015, 44) | rot(0, 18, 0) | move(0.00, 0, 1.89))
+
+# 4. Seamless Winged Gold Crossguard (single contoured piece, zero gap with blade) + Seated Steel Horns
+guard_wing = gold(
+  extrude2d([
+    (-0.22, 1.94), (0.22, 1.94), (0.31, 2.08), (0.28, 2.20),
+    (0.14, 2.13), (0.11, 2.18), (-0.11, 2.18), (-0.14, 2.13),
+    (-0.28, 2.20), (-0.31, 2.08)
+  ], -0.072, 0.072)
+  | bevel("all", 0.018)
+  | rot(90, 0, 0)
+)
+guard_horn_l = horn_steel(cone(0.065, 0.006, 0.28, segs=16) | rot(0, -38, 0) | move(-0.26, 0, 2.22))
+guard_horn_r = horn_steel(cone(0.065, 0.006, 0.28, segs=16) | rot(0, 38, 0) | move(0.26, 0, 2.22))
+
+# 5. Crimson-Red Wrapped Hilt (4 Smooth Torus Grip Ribs)
+hilt_core = hilt_red(cyl(0.072, 0.50, segs=28, at=(0, 0, 2.40)))
+hilt_ribs = leather(torus(0.072, 0.016, segs=28, rings=14) | move(0, 0, 2.25) | array(4, (0, 0, 0.095)))
+
+# 6. Diamond Ring Pommel + Knot + Smooth Flat Flowing Leather Ribbon Tassel
+pommel_ring = gold(pipe(0.15, 0.075, 0.11, segs=4) | rot(90, 45, 0) | move(0, 0, 2.74))
+tassel_knot = leather(sphere(0.042, segs=16, rings=12) | move(0.10, 0, 2.74))
+tassel_strap = leather(
+  ribbon([(0.10, 0, 2.74), (0.28, 0, 2.48), (0.38, 0, 2.04), (0.43, 0, 1.58)], 0.056, 0.018, 0.72)
+)

@@ -1,0 +1,59 @@
+# Voxel Hoodie Kid — Zero-gap shoulder/wrist sockets, cargo stitch, 3D hair curls
+def skin(p) = p | mat("skin", color=(0.94, 0.74, 0.58), metallic=0.02, roughness=0.55)
+def hair(p) = p | mat("brown_hair", color=(0.36, 0.21, 0.12), metallic=0.04, roughness=0.72)
+def teal_hood(p) = p | mat("teal_hoodie", color=(0.11, 0.55, 0.62), metallic=0.05, roughness=0.52)
+def cargo_grey(p) = p | mat("cargo_grey", color=(0.38, 0.40, 0.43), metallic=0.06, roughness=0.65)
+def orange_pack(p) = p | mat("orange_pack", color=(0.88, 0.44, 0.12), metallic=0.05, roughness=0.55)
+def shoe_white(p) = p | mat("shoe_white", color=(0.90, 0.91, 0.92), metallic=0.05, roughness=0.45)
+def dark_trim(p) = p | mat("dark_trim", color=(0.15, 0.16, 0.18), metallic=0.1, roughness=0.6)
+def star_gold(p) = p | mat("star_gold", color=(0.96, 0.80, 0.20), metallic=0.2, roughness=0.35)
+def cheek_pink(p) = p | mat("cheek_pink", color=(0.94, 0.54, 0.52), metallic=0.0, roughness=0.6)
+
+# Sneakers & Soles
+sole_l = dark_trim(box(0.24, 0.36, 0.06, at=(-0.16, -0.04, 0.03)))
+sole_r = dark_trim(box(0.24, 0.36, 0.06, at=(0.16, -0.04, 0.03)))
+shoe_l = shoe_white(box(0.22, 0.32, 0.16, at=(-0.16, -0.03, 0.14)) | bevel("top_rim", 0.02))
+shoe_r = shoe_white(box(0.22, 0.32, 0.16, at=(0.16, -0.03, 0.14)) | bevel("top_rim", 0.02))
+
+# Grey Cargo Pants + Side Pockets + Waist
+leg_l = cargo_grey(box(0.22, 0.22, 0.46, at=(-0.16, 0, 0.43)) | bevel("all", 0.015))
+leg_r = cargo_grey(box(0.22, 0.22, 0.46, at=(0.16, 0, 0.43)) | bevel("all", 0.015))
+pocket_l = cargo_grey(box(0.06, 0.14, 0.16, at=(-0.27, 0, 0.42)) | bevel("all", 0.01))
+pocket_r = cargo_grey(box(0.06, 0.14, 0.16, at=(0.27, 0, 0.42)) | bevel("all", 0.01))
+waist = cargo_grey(box(0.50, 0.26, 0.14, at=(0, 0, 0.69)) | bevel("all", 0.015))
+
+# Teal Hoodie Torso + Front Pockets + Zipper + Yellow Star Badge
+torso = teal_hood(box(0.54, 0.30, 0.48, at=(0, 0, 0.96)) | bevel("all", 0.025))
+hood_collar = teal_hood(box(0.52, 0.36, 0.14, at=(0, 0.04, 1.21)) | bevel("all", 0.02))
+star_badge = star_gold(cyl(0.045, 0.03, segs=5, axis=y, at=(0.14, -0.155, 1.06)))
+zipper = shoe_white(box(0.03, 0.03, 0.24, at=(0, -0.155, 1.04)))
+
+# Orange Backpack + Dark Straps
+backpack = orange_pack(box(0.42, 0.22, 0.42, at=(0, 0.24, 0.98)) | bevel("all", 0.025))
+strap_l = dark_trim(box(0.07, 0.34, 0.42, at=(-0.18, 0.02, 0.98)) | bevel("all", 0.01))
+strap_r = dark_trim(box(0.07, 0.34, 0.42, at=(0.18, 0.02, 0.98)) | bevel("all", 0.01))
+
+# Zero-Gap Arms, Black Wrist Cuffs & Blocky Hands
+shoulder_l = teal_hood(sphere(0.11, segs=12, rings=8) | move(-0.27, 0, 1.11))
+shoulder_r = teal_hood(sphere(0.11, segs=12, rings=8) | move(0.27, 0, 1.11))
+arm_l = teal_hood(box(0.18, 0.18, 0.38) | bevel("all", 0.02) | rot(0, -10, 0) | move(-0.35, 0, 0.96))
+arm_r = teal_hood(box(0.18, 0.18, 0.38) | bevel("all", 0.02) | rot(0, 10, 0) | move(0.35, 0, 0.96))
+cuff_l = dark_trim(box(0.17, 0.17, 0.045, at=(-0.38, 0, 0.77)))
+cuff_r = dark_trim(box(0.17, 0.17, 0.045, at=(0.38, 0, 0.77)))
+hand_l = skin(box(0.15, 0.15, 0.14, at=(-0.38, 0, 0.69)) | bevel("all", 0.015))
+hand_r = skin(box(0.15, 0.15, 0.14, at=(0.38, 0, 0.69)) | bevel("all", 0.015))
+
+# Neck + Blocky Head, Face, Cheeks & Curly Voxel Hair Cluster
+neck = skin(cyl(0.12, 0.14, segs=12, at=(0, 0, 1.25)))
+head = skin(box(0.62, 0.56, 0.54, at=(0, 0, 1.52)) | bevel("all", 0.025))
+eye_l = dark_trim(box(0.09, 0.03, 0.10, at=(-0.14, -0.28, 1.52)))
+eye_r = dark_trim(box(0.09, 0.03, 0.10, at=(0.14, -0.28, 1.52)))
+cheek_l = cheek_pink(box(0.08, 0.025, 0.045, at=(-0.20, -0.28, 1.43)))
+cheek_r = cheek_pink(box(0.08, 0.025, 0.045, at=(0.20, -0.28, 1.43)))
+smile = dark_trim(arc_tube(center=(0, 0, 0), rx=0.055, rz=0.04, start=200, end=340, r=0.012) | move(0, -0.285, 1.46))
+
+hair_cap = hair(box(0.68, 0.62, 0.24, at=(0, 0.02, 1.78)) | bevel("all", 0.015))
+hair_back = hair(box(0.66, 0.18, 0.42, at=(0, 0.25, 1.56)) | bevel("all", 0.015))
+hair_curls = hair(
+  box(0.11, 0.11, 0.11, at=[(-0.28 + (i % 6) * 0.11, -0.24 + floor(i / 6) * 0.11, 1.88 + (i % 2) * 0.05) for i in range(30)])
+)

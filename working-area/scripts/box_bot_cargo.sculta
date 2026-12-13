@@ -1,0 +1,45 @@
+# Box Bot & Companion Crate — Zero-gap socketed joints & Matt Dixon details
+def yellow_rust(p) = p | mat("yellow_rust", color=(0.82, 0.60, 0.24), metallic=0.22, roughness=0.68)
+def dark_metal(p) = p | mat("dark_metal", color=(0.22, 0.21, 0.22), metallic=0.60, roughness=0.55)
+def cardboard(p) = p | mat("cardboard", color=(0.56, 0.40, 0.28), metallic=0.02, roughness=0.88)
+def dark_eye(p) = p | mat("dark_eye", color=(0.07, 0.07, 0.08), metallic=0.1, roughness=0.4)
+
+# Feet & Continuous Socketed Legs
+foot_l = yellow_rust(box(0.16, 0.28, 0.11, at=(-0.18, -0.05, 0.055)) | bevel("all", 0.015))
+foot_r = yellow_rust(box(0.16, 0.28, 0.11, at=(0.18, -0.05, 0.055)) | bevel("all", 0.015))
+leg_l = dark_metal(tube([(-0.18, 0.02, 0.08), (-0.18, 0.0, 0.38), (-0.18, 0.0, 0.66)], r=0.038))
+leg_r = dark_metal(tube([(0.18, 0.02, 0.08), (0.18, 0.0, 0.38), (0.18, 0.0, 0.66)], r=0.038))
+knee_l = yellow_rust(box(0.12, 0.12, 0.13, at=(-0.18, -0.01, 0.38)) | bevel("all", 0.015))
+knee_r = yellow_rust(box(0.12, 0.12, 0.13, at=(0.18, -0.01, 0.38)) | bevel("all", 0.015))
+
+# Cube Torso + Diagonal Hazard Stripes + Arrow Stencil
+torso_cube = yellow_rust(box(0.62, 0.54, 0.56, at=(0, 0, 0.90)) | bevel("all", 0.02))
+arrow_stem = dark_metal(box(0.045, 0.025, 0.14, at=(0.15, -0.275, 0.98)))
+arrow_head = dark_metal(cone(0.075, 0.005, 0.08, segs=4) | rot(0, 0, 45) | scale(1.0, 0.25, 1.0) | move(0.15, -0.275, 1.08))
+hazard_stripes = dark_metal(box(0.05, 0.025, 0.10) | rot(0, 22, 0) | move(-0.22, -0.275, 0.72) | array(5, (0.11, 0, 0)))
+
+# Continuous Articulated Arms + Blocky Hands + 3 Articulated Fingers
+shoulder_l = dark_metal(sphere(0.055, segs=12, rings=8) | move(-0.33, 0, 1.06))
+shoulder_r = dark_metal(sphere(0.055, segs=12, rings=8) | move(0.33, 0, 1.06))
+arm_l = dark_metal(tube([(-0.33, 0, 1.06), (-0.42, -0.06, 0.86), (-0.40, -0.24, 0.68)], r=0.032))
+arm_r = dark_metal(tube([(0.33, 0, 1.06), (0.42, -0.02, 0.84), (0.40, -0.06, 0.58)], r=0.032))
+elbow_pad_l = yellow_rust(box(0.09, 0.09, 0.09, at=(-0.42, -0.06, 0.86)) | bevel("all", 0.01))
+elbow_pad_r = yellow_rust(box(0.09, 0.09, 0.09, at=(0.42, -0.02, 0.84)) | bevel("all", 0.01))
+
+hand_l = yellow_rust(box(0.15, 0.18, 0.14, at=(-0.40, -0.26, 0.66)) | bevel("all", 0.012))
+hand_r = yellow_rust(box(0.15, 0.18, 0.14, at=(0.40, -0.08, 0.56)) | bevel("all", 0.012))
+fingers_l = dark_metal(box(0.035, 0.09, 0.04, at=[(-0.45 + i * 0.045, -0.37, 0.62) for i in range(3)]))
+fingers_r = dark_metal(box(0.035, 0.05, 0.08, at=[(0.35 + i * 0.045, -0.14, 0.48) for i in range(3)]))
+
+# Neck + Slightly Tilted Cube Head + Recessed Eyes
+neck = dark_metal(cyl(0.06, 0.16, segs=12, at=(0, 0, 1.24)))
+head_cube = yellow_rust(box(0.68, 0.58, 0.54) | bevel("all", 0.02) | rot(0, -4, 6) | move(0, -0.02, 1.56))
+eye_l = dark_eye(cyl(0.055, 0.04, segs=14, axis=y) | move(-0.15, -0.31, 1.52))
+eye_r = dark_eye(cyl(0.055, 0.04, segs=14, axis=y) | move(0.12, -0.31, 1.50))
+
+# Companion Cardboard Box Bot on Left + Flaps + Eyes + Arrow
+crate_body = cardboard(box(0.52, 0.44, 0.36, at=(-0.82, -0.12, 0.18)) | bevel("all", 0.015))
+crate_flap = cardboard(box(0.50, 0.20, 0.03) | rot(14, 0, 0) | move(-0.82, -0.04, 0.37))
+crate_eye_l = dark_eye(cyl(0.032, 0.03, segs=12, axis=y, at=(-0.92, -0.34, 0.22)))
+crate_eye_r = dark_eye(cyl(0.032, 0.03, segs=12, axis=y, at=(-0.74, -0.34, 0.22)))
+crate_arrow = dark_metal(box(0.04, 0.02, 0.14, at=(-0.56, -0.12, 0.18)))

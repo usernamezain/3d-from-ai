@@ -1,0 +1,109 @@
+# Arachnid Mech — 8-Legged Spider Robot (6-View Technical Sheet)
+# Zero-gap radial hip sockets, hydraulic pistons, ribbed abdomen, glowing blue core & mandibles
+
+def orange_armor(p) = p | mat("orange_armor", color=(0.88, 0.48, 0.16), metallic=0.28, roughness=0.42)
+def dark_steel(p) = p | mat("dark_steel", color=(0.20, 0.22, 0.25), metallic=0.75, roughness=0.40)
+def gunmetal(p) = p | mat("gunmetal", color=(0.32, 0.35, 0.39), metallic=0.68, roughness=0.44)
+def core_blue(p) = p | mat("core_blue", color=(0.25, 0.72, 1.0), metallic=0.05, roughness=0.18, emissive=(0.22, 0.68, 1.0), emissive_strength=2.0)
+
+# ============================================================================
+# 1. CENTRAL THORAX HUB & BOTTOM MECHANICAL DETAIL
+# ============================================================================
+thorax_core = dark_steel(cyl(0.32, 0.26, segs=24, at=(0, 0, 0.40)) | bevel("all", 0.03))
+thorax_top = gunmetal(cyl(0.24, 0.12, segs=24, at=(0, 0, 0.56)) | bevel("top_rim", 0.03))
+bottom_ring = gunmetal(pipe(0.24, 0.14, 0.05, segs=24) | move(0, 0, 0.25))
+bottom_cap = dark_steel(cyl(0.10, 0.06, segs=16, at=(0, 0, 0.26)))
+
+# ============================================================================
+# 2. HEAD, OPTIC LENSES, MANDIBLES & FANGS (Front -Y)
+# ============================================================================
+head_shell = orange_armor(
+  loft([
+    (-0.22, [(-0.18, 0.10), (0.18, 0.10), (0.14, -0.14), (-0.14, -0.14)]),
+    (-0.52, [(-0.14, 0.08), (0.14, 0.08), (0.09, -0.10), (-0.09, -0.10)])
+  ]) | rot(90, 0, 0) | move(0, 0, 0.42)
+)
+head_brow = orange_armor(box(0.22, 0.16, 0.08, at=(0, -0.36, 0.50)) | bevel("all", 0.02))
+main_optic = core_blue(cyl(0.048, 0.05, segs=16, axis=y, at=(0, -0.52, 0.41)))
+sub_optics = core_blue(cyl(0.020, 0.04, segs=12, axis=y, at=[(-0.07, -0.49, 0.47), (0.07, -0.49, 0.47)]))
+cheek_sensors = gunmetal(cyl(0.032, 0.04, segs=12, axis=x, at=[(-0.17, -0.36, 0.42), (0.17, -0.36, 0.42)]))
+
+# Curved Pincer Mandibles & Inner Fangs
+mandible_l = dark_steel(tube([(-0.14, -0.44, 0.36), (-0.18, -0.56, 0.31), (-0.12, -0.64, 0.25)], r=0.026))
+mandible_r = dark_steel(tube([(0.14, -0.44, 0.36), (0.18, -0.56, 0.31), (0.12, -0.64, 0.25)], r=0.026))
+fang_l = gunmetal(cone(0.022, 0.004, 0.10, segs=8) | rot(135, 0, 0) | move(-0.05, -0.52, 0.32))
+fang_r = gunmetal(cone(0.022, 0.004, 0.10, segs=8) | rot(135, 0, 0) | move(0.05, -0.52, 0.32))
+
+# ============================================================================
+# 3. ABDOMEN, RIBBED RADIATOR, GLOWING BLUE ENERGY CORE & EXHAUST
+# ============================================================================
+abdomen_bridge = dark_steel(box(0.30, 0.28, 0.20, at=(0, 0.28, 0.42)) | bevel("all", 0.02))
+bottom_cables = dark_steel(
+  tube([(-0.06, 0.18, 0.30), (-0.08, 0.30, 0.26), (-0.06, 0.42, 0.32)], r=0.018)
+  | add(tube([(0.06, 0.18, 0.30), (0.08, 0.30, 0.26), (0.06, 0.42, 0.32)], r=0.018))
+)
+
+# Armored Abdomen Housing
+abdomen_body = dark_steel(
+  loft([
+    (0.32, [(-0.28, 0.34), (0.28, 0.34), (0.22, 0.96), (-0.22, 0.96)]),
+    (0.68, [(-0.24, 0.36), (0.24, 0.36), (0.18, 0.90), (-0.18, 0.90)]),
+    (0.84, [(-0.16, 0.38), (0.16, 0.38), (0.12, 0.80), (-0.12, 0.80)])
+  ]) | bevel("top_rim", 0.03)
+)
+
+# Side & Rear Orange Armor Frames around the Glowing Blue Core
+abdomen_frame_l = orange_armor(box(0.08, 0.56, 0.44, at=(-0.24, 0.62, 0.56)) | bevel("all", 0.02))
+abdomen_frame_r = orange_armor(box(0.08, 0.56, 0.44, at=(0.24, 0.62, 0.56)) | bevel("all", 0.02))
+abdomen_rear_frame = orange_armor(box(0.46, 0.10, 0.42, at=(0, 0.92, 0.54)) | bevel("all", 0.02))
+belly_plate = gunmetal(box(0.36, 0.44, 0.05, at=(0, 0.64, 0.30)) | bevel("all", 0.015))
+rear_vent = gunmetal(box(0.24, 0.06, 0.14, at=(0, 0.96, 0.39)) | bevel("all", 0.015))
+
+# Glowing Blue Energy Core Cylinder (visible from Rear & Sides)
+energy_core = core_blue(cyl(0.14, 0.48, segs=20, axis=y, at=(0, 0.66, 0.62)))
+core_side_l = core_blue(box(0.04, 0.28, 0.14, at=(-0.27, 0.64, 0.60)) | bevel("all", 0.01))
+core_side_r = core_blue(box(0.04, 0.28, 0.14, at=(0.27, 0.64, 0.60)) | bevel("all", 0.01))
+core_side_div_l = dark_steel(box(0.05, 0.025, 0.16, at=[(-0.275, 0.56 + i * 0.08, 0.60) for i in range(3)]))
+core_side_div_r = dark_steel(box(0.05, 0.025, 0.16, at=[(0.275, 0.56 + i * 0.08, 0.60) for i in range(3)]))
+core_back_win = core_blue(box(0.22, 0.04, 0.20, at=(0, 0.96, 0.62)) | bevel("all", 0.01))
+core_ribs = dark_steel(box(0.24, 0.03, 0.22, at=[(0, 0.965, 0.55 + i * 0.06) for i in range(3)]))
+
+# Top Ribbed Radiator Fins + Top Roll-Bar Handle
+abdomen_fins = orange_armor(box(0.03, 0.42, 0.08, at=[(-0.10 + i * 0.04, 0.56, 0.85) for i in range(6)]))
+abdomen_handle = orange_armor(box(0.24, 0.06, 0.06, at=(0, 0.64, 0.89)) | bevel("all", 0.01))
+
+# ============================================================================
+# 4. 8 ARTICULATED ZERO-GAP SPIDER LEGS WITH HYDRAULIC PISTONS
+# ============================================================================
+def make_spider_leg(ang_deg) = (
+  # Hip socket + Inner dark-steel coxa arm
+  dark_steel(sphere(0.075, segs=12, rings=8) | move(0.30, 0, 0.40))
+  | add(dark_steel(tube([(0.30, 0, 0.40), (0.64, 0, 0.56)], r=0.05)))
+  # Upper Femur Orange Armor Plate + Hydraulic Piston Cylinder
+  | add(orange_armor(box(0.38, 0.13, 0.12) | bevel("all", 0.02) | rot(0, -24, 0) | move(0.49, 0, 0.52)))
+  | add(gunmetal(cyl(0.032, 0.28, segs=10) | rot(0, 66, 0) | move(0.46, 0, 0.42)))
+  # Knee Joint Pin
+  | add(dark_steel(cyl(0.065, 0.16, segs=12, axis=y, at=(0.66, 0, 0.56))))
+  # Lower Tibia Dark Frame + Hydraulic Rod + Tapered Orange Claw Foot (reaches Z=0)
+  | add(dark_steel(tube([(0.66, 0, 0.56), (0.88, 0, 0.28), (0.94, 0, 0.04)], r=0.045)))
+  | add(orange_armor(
+      loft([
+        (0.02, [(-0.03, -0.03), (0.03, -0.03), (0.03, 0.03), (-0.03, 0.03)]),
+        (0.34, [(-0.07, -0.06), (0.07, -0.06), (0.07, 0.06), (-0.07, 0.06)]),
+        (0.56, [(-0.06, -0.05), (0.06, -0.05), (0.06, 0.05), (-0.06, 0.05)])
+      ]) | rot(0, -24, 0) | move(0.91, 0, 0.04)
+    ))
+  | add(dark_steel(cyl(0.035, 0.06, segs=10, at=(0.94, 0, 0.03))))
+  | rot(0, 0, ang_deg)
+)
+
+# 4 Legs on Right (+X side) & 4 Legs on Left (-X side)
+leg_r1 = make_spider_leg(-52)
+leg_r2 = make_spider_leg(-22)
+leg_r3 = make_spider_leg(8)
+leg_r4 = make_spider_leg(38)
+
+leg_l1 = make_spider_leg(-128)
+leg_l2 = make_spider_leg(-158)
+leg_l3 = make_spider_leg(172)
+leg_l4 = make_spider_leg(142)

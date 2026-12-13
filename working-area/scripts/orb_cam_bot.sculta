@@ -1,0 +1,36 @@
+# Orb Cam Bot — Zero-gap faceted hood, cheek pods, glowing face & articulated skids
+def white_armor(p) = p | mat("white_armor", color=(0.89, 0.89, 0.87), metallic=0.12, roughness=0.40)
+def dark_frame(p) = p | mat("dark_frame", color=(0.18, 0.20, 0.24), metallic=0.48, roughness=0.44)
+def screen_dark(p) = p | mat("screen_dark", color=(0.10, 0.12, 0.15), metallic=0.10, roughness=0.20)
+def blue_glow(p) = p | mat("blue_glow", color=(0.35, 0.65, 1.0), metallic=0.0, roughness=0.15, emissive=(0.35, 0.68, 1.0), emissive_strength=1.8)
+
+# Circular CRT / lens drum core
+screen_drum = screen_dark(cyl(0.46, 0.74, segs=36, axis=y, at=(0, 0.02, 0.62)))
+screen_rim = dark_frame(pipe(0.48, 0.44, 0.12, segs=36) | rot(90, 0, 0) | move(0, -0.34, 0.62))
+
+# Glowing blue vertical eyes + straight mouth + corner sensor LED
+eye_l = blue_glow(box(0.085, 0.03, 0.22, at=(-0.15, -0.37, 0.68)) | bevel("all", 0.02))
+eye_r = blue_glow(box(0.085, 0.03, 0.22, at=(0.15, -0.37, 0.68)) | bevel("all", 0.02))
+mouth = blue_glow(box(0.18, 0.03, 0.035, at=(0, -0.37, 0.48)) | bevel("all", 0.01))
+status_led = blue_glow(box(0.06, 0.02, 0.03, at=(0.32, -0.33, 0.34)))
+
+# Angled armored hood, brow visor & cheek plates (overlapping drum — zero gap)
+top_hood = white_armor(
+  loft([
+    (0.86, [(-0.50, -0.40), (0.50, -0.40), (0.50, 0.44), (-0.50, 0.44)]),
+    (1.16, [(-0.36, -0.24), (0.36, -0.24), (0.38, 0.40), (-0.38, 0.40)])
+  ]) | bevel("top_rim", 0.03)
+)
+side_pod_l = white_armor(box(0.20, 0.58, 0.50, at=(-0.47, 0.06, 0.62)) | bevel("all", 0.04))
+side_pod_r = white_armor(box(0.20, 0.58, 0.50, at=(0.47, 0.06, 0.62)) | bevel("all", 0.04))
+cheek_vents_l = dark_frame(box(0.02, 0.10, 0.025, at=[(-0.575, -0.14, 0.52 + i * 0.05) for i in range(3)]))
+cheek_vents_r = dark_frame(box(0.02, 0.10, 0.025, at=[(0.575, -0.14, 0.52 + i * 0.05) for i in range(3)]))
+back_pack = white_armor(box(0.78, 0.24, 0.64, at=(0, 0.36, 0.66)) | bevel("all", 0.03))
+top_fin = white_armor(box(0.68, 0.28, 0.09, at=(0, 0.16, 1.18)) | bevel("all", 0.02))
+
+# Articulated Folding Legs / Skids solidly mounted to underside
+mount_l = dark_frame(box(0.14, 0.18, 0.20, at=(-0.22, 0.04, 0.20)))
+mount_r = dark_frame(box(0.14, 0.18, 0.20, at=(0.22, 0.04, 0.20)))
+skid_l = dark_frame(box(0.14, 0.48, 0.12, at=(-0.22, -0.04, 0.06)) | bevel("all", 0.025))
+skid_r = dark_frame(box(0.14, 0.48, 0.12, at=(0.22, -0.04, 0.06)) | bevel("all", 0.025))
+axle_bar = dark_frame(cyl(0.055, 0.58, segs=14, axis=x, at=(0, 0.04, 0.14)))

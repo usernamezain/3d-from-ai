@@ -1,0 +1,35 @@
+# Retro Cassette Player — Corner speaker screws, grille slots, dial ticks & tape reels
+def olive_body(p) = p | mat("olive_body", color=(0.45, 0.48, 0.44), metallic=0.22, roughness=0.58)
+def yellow_deck(p) = p | mat("yellow_deck", color=(0.90, 0.70, 0.18), metallic=0.10, roughness=0.45)
+def dark_steel(p) = p | mat("dark_steel", color=(0.22, 0.24, 0.25), metallic=0.65, roughness=0.45)
+def silver_dial(p) = p | mat("silver_dial", color=(0.76, 0.78, 0.80), metallic=0.75, roughness=0.32)
+
+# Main Chunky Chassis
+chassis = olive_body(box(0.56, 0.94, 1.72, at=(0, 0, 0.86)) | bevel("all", 0.04))
+
+# Top Knurled Dial + Bass/Chill Knob
+top_dial_ring = silver_dial(cyl(0.22, 0.18, segs=24, at=(-0.04, -0.18, 1.76)) | bevel("top_rim", 0.02))
+top_dial_cap = yellow_deck(cyl(0.14, 0.20, segs=20, at=(-0.04, -0.18, 1.76)))
+top_knob_housing = olive_body(box(0.42, 0.34, 0.26, at=(0.04, 0.24, 1.74)) | bevel("all", 0.025))
+side_knob = dark_steel(cyl(0.10, 0.10, segs=18, axis=x, at=(0.28, 0.26, 1.74)) | bevel("outer_rim", 0.015))
+
+# Yellow Cassette Door + Tape Reels
+cassette_frame = yellow_deck(box(0.10, 0.54, 0.72, at=(0.27, 0.12, 1.06)) | bevel("all", 0.02))
+tape_window = olive_body(box(0.06, 0.34, 0.56, at=(0.30, 0.12, 1.06)) | bevel("all", 0.01))
+spool_1 = dark_steel(cyl(0.055, 0.05, segs=16, axis=x, at=(0.32, 0.12, 1.20)))
+spool_2 = dark_steel(cyl(0.055, 0.05, segs=16, axis=x, at=(0.32, 0.12, 0.92)))
+
+# 4 Transport Buttons (Rec, Rew, Pause, Play)
+btn_rec = yellow_deck(box(0.14, 0.14, 0.16, at=(0.26, -0.26, 1.34)) | bevel("all", 0.015))
+btn_other = silver_dial(box(0.14, 0.14, 0.15, at=[(0.26, -0.26, 1.16 - i * 0.17) for i in range(3)]) | bevel("all", 0.015))
+
+# Side Metal Handle + Twisted Wire Loop
+handle_bar = silver_dial(box(0.10, 0.14, 0.38, at=(0.0, -0.52, 1.08)) | bevel("all", 0.02))
+wire_loop = yellow_deck(torus(0.08, 0.016, segs=16, rings=8) | rot(0, 90, 0) | move(0.0, -0.56, 0.88))
+
+# Bottom Speaker Grille + Vertical Slots + 4 Corner Screws + Volume Slider
+speaker_plate = olive_body(box(0.08, 0.58, 0.58, at=(0.27, 0.12, 0.34)) | bevel("all", 0.02))
+speaker_cone = dark_steel(cyl(0.22, 0.05, segs=24, axis=x, at=(0.29, 0.12, 0.34)))
+speaker_slots = olive_body(box(0.04, 0.03, 0.32, at=[(0.31, 0.00 + i * 0.06, 0.34) for i in range(5)]))
+speaker_screws = silver_dial(cyl(0.024, 0.04, segs=10, axis=x, at=[(0.31, -0.10, 0.12), (0.31, 0.34, 0.12), (0.31, -0.10, 0.56), (0.31, 0.34, 0.56)]))
+slider_knob = dark_steel(box(0.08, 0.10, 0.14, at=(0.30, -0.32, 0.36)) | bevel("all", 0.015))

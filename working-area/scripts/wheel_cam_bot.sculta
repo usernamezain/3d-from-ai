@@ -1,0 +1,33 @@
+# Wheel Cam Bot — Zero-gap neck cables, louver vents, tread ribs & antennas
+def olive_tire(p) = p | mat("olive_tire", color=(0.24, 0.25, 0.20), metallic=0.10, roughness=0.78)
+def cream(p) = p | mat("cream_shell", color=(0.86, 0.87, 0.80), metallic=0.08, roughness=0.48)
+def orange_trim(p) = p | mat("orange_trim", color=(0.88, 0.50, 0.18), metallic=0.18, roughness=0.45)
+def lens_black(p) = p | mat("lens_black", color=(0.08, 0.09, 0.11), metallic=0.70, roughness=0.18)
+def purple_btn(p) = p | mat("purple_btn", color=(0.35, 0.34, 0.62), metallic=0.15, roughness=0.45)
+
+# Big Unicycle Wheel + Cream & Orange Side Hubs + Louver Vents
+wheel_tire = olive_tire(cyl(0.68, 0.44, segs=36, axis=x, at=(0, 0, 0.68)) | bevel("outer_rim", 0.08))
+hub_ring_l = orange_trim(cyl(0.58, 0.47, segs=32, axis=x, at=(0, 0, 0.68)))
+hub_disc = cream(cyl(0.46, 0.50, segs=32, axis=x, at=(0, 0, 0.68)))
+louver_vents = lens_black(box(0.52, 0.14, 0.025, at=[(0, 0.14, 0.42 + i * 0.055) for i in range(6)]))
+side_dial = purple_btn(cyl(0.065, 0.53, segs=16, axis=x, at=(0, -0.10, 0.82)))
+side_latch = purple_btn(box(0.52, 0.12, 0.14, at=(0, -0.10, 0.46)) | bevel("all", 0.015))
+
+# Vertical Neck Strut + Flexible Power Cables
+neck_strut = cream(box(0.14, 0.16, 0.56, at=(0, 0.24, 1.38)) | bevel("all", 0.02))
+cable_1 = lens_black(tube([(0, 0.30, 1.24), (0, 0.42, 1.38), (0, 0.30, 1.54)], r=0.022))
+cable_2 = lens_black(tube([(0.06, -0.04, 1.32), (0.08, -0.12, 1.44), (0.06, -0.06, 1.54)], r=0.018))
+
+# Boxy Camera Head + Large Black Lens + Side Vent Slits + 2 Antennas
+head_front = orange_trim(box(0.60, 0.42, 0.44, at=(0, -0.12, 1.68)) | bevel("all", 0.04))
+head_back = cream(box(0.56, 0.50, 0.42, at=(0, 0.24, 1.70)) | bevel("all", 0.04))
+head_vents_l = lens_black(box(0.02, 0.16, 0.025, at=[(-0.285, 0.28, 1.64 + i * 0.05) for i in range(3)]))
+head_vents_r = lens_black(box(0.02, 0.16, 0.025, at=[(0.285, 0.28, 1.64 + i * 0.05) for i in range(3)]))
+lens_barrel = lens_black(cyl(0.20, 0.14, segs=28, axis=y, at=(0, -0.34, 1.68)) | bevel("outer_rim", 0.025))
+lens_glass = lens_black(sphere(0.16, segs=20, rings=12) | scale(1.0, 0.35, 1.0) | move(0, -0.39, 1.68))
+side_sensor = lens_black(cyl(0.055, 0.62, segs=16, axis=x, at=(0, 0.08, 1.72)))
+
+ant_1 = lens_black(cyl(0.016, 0.82, segs=10, at=(-0.18, 0.36, 2.28)))
+ant_1_tip = lens_black(sphere(0.032, segs=10, rings=8) | move(-0.18, 0.36, 2.70))
+ant_2 = lens_black(cyl(0.016, 0.56, segs=10, at=(0.20, 0.26, 2.15)))
+ant_2_tip = orange_trim(box(0.04, 0.05, 0.09, at=(0.20, 0.26, 2.45)) | bevel("all", 0.01))

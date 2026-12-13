@@ -1,0 +1,71 @@
+# Super Mario Question Block - Parametric Sculta-Pipe Model
+# Units: mm (100 x 100 x 100 mm cube)
+units("mm")
+
+s = 100.0
+half = s / 2.0
+bev = 3.0
+
+# Corner recessed dimples on all 4 vertical faces (+X, -X, +Y, -Y)
+ho = 37.5
+hr = 4.2
+hd = 3.2
+
+_holes_y = [
+  (-ho, -half, -ho), (ho, -half, -ho), (-ho, -half, ho), (ho, -half, ho),
+  (-ho,  half, -ho), (ho,  half, -ho), (-ho,  half, ho), (ho,  half, ho)
+]
+
+_holes_x = [
+  (-half, -ho, -ho), (-half, ho, -ho), (-half, -ho, ho), (-half, ho, ho),
+  ( half, -ho, -ho), ( half, ho, -ho), ( half, -ho, ho), ( half, ho, ho)
+]
+
+block = box(s, s, s)
+  | bevel(all, bev, segs=2)
+  | cut(cyl(hr, hd * 2.0, segs=24, axis=y), at=_holes_y)
+  | cut(cyl(hr, hd * 2.0, segs=24, axis=x), at=_holes_x)
+  | mat("block_yellow", color=(0.98, 0.65, 0.06), metallic=0.05, roughness=0.35)
+
+# Blocky question-mark relief (flush on each vertical face)
+relief_d = 4.5
+
+_q_hook_pts = [
+  (-22.0,  8.0),
+  (-22.0, 26.0),
+  (-16.0, 32.0),
+  ( 16.0, 32.0),
+  ( 22.0, 26.0),
+  ( 22.0,  4.0),
+  ( 16.0, -2.0),
+  (  7.0, -2.0),
+  (  7.0,-11.0),
+  ( -7.0,-11.0),
+  ( -7.0,  2.0),
+  (  8.0,  2.0),
+  (  8.0, 18.0),
+  ( -8.0, 18.0),
+  ( -8.0,  8.0)
+]
+
+_q_dot_pts = [
+  (-7.0, -31.0),
+  ( 7.0, -31.0),
+  ( 7.0, -18.0),
+  (-7.0, -18.0)
+]
+
+_hook = extrude2d(_q_hook_pts, 0.0, relief_d) | bevel(top_rim, 0.8, segs=1)
+_dot  = extrude2d(_q_dot_pts,  0.0, relief_d) | bevel(top_rim, 0.8, segs=1)
+
+q_front_hook = _hook | rot(90, 0,   0) | move(    0, -half, 0) | mat("question_white", color=(0.97, 0.97, 0.97), metallic=0.02, roughness=0.30)
+q_front_dot  = _dot  | rot(90, 0,   0) | move(    0, -half, 0) | mat("question_white", color=(0.97, 0.97, 0.97), metallic=0.02, roughness=0.30)
+
+q_back_hook  = _hook | rot(90, 0, 180) | move(    0,  half, 0) | mat("question_white", color=(0.97, 0.97, 0.97), metallic=0.02, roughness=0.30)
+q_back_dot   = _dot  | rot(90, 0, 180) | move(    0,  half, 0) | mat("question_white", color=(0.97, 0.97, 0.97), metallic=0.02, roughness=0.30)
+
+q_right_hook = _hook | rot(90, 0,  90) | move( half,     0, 0) | mat("question_white", color=(0.97, 0.97, 0.97), metallic=0.02, roughness=0.30)
+q_right_dot  = _dot  | rot(90, 0,  90) | move( half,     0, 0) | mat("question_white", color=(0.97, 0.97, 0.97), metallic=0.02, roughness=0.30)
+
+q_left_hook  = _hook | rot(90, 0, -90) | move(-half,     0, 0) | mat("question_white", color=(0.97, 0.97, 0.97), metallic=0.02, roughness=0.30)
+q_left_dot   = _dot  | rot(90, 0, -90) | move(-half,     0, 0) | mat("question_white", color=(0.97, 0.97, 0.97), metallic=0.02, roughness=0.30)

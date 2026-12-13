@@ -1,0 +1,116 @@
+# Stylized Stone Hawk Statue (inspired by stone, sculpture, statue, stylized textures, concept)
+# Multi-part named geometry for Mini-Blender & glTF export
+
+def stone(p) = p | mat("carved_stone", color=(0.43, 0.46, 0.49), metallic=0.04, roughness=0.84)
+def stone_dark(p) = p | mat("stone_crevice", color=(0.31, 0.34, 0.37), metallic=0.05, roughness=0.88)
+def moss(p) = p | mat("moss", color=(0.23, 0.34, 0.15), metallic=0.02, roughness=0.95)
+
+# 1. Tapered 3-Tier Carved Stone Pedestal
+pedestal_base = stone(
+  loft([
+    (0.00, [(-0.76, -0.76), (0.76, -0.76), (0.76, 0.76), (-0.76, 0.76)]),
+    (0.16, [(-0.70, -0.70), (0.70, -0.70), (0.70, 0.70), (-0.70, 0.70)])
+  ]) | bevel("top_rim", 0.025)
+)
+pedestal_mid = stone(
+  loft([
+    (0.16, [(-0.62, -0.62), (0.62, -0.62), (0.62, 0.62), (-0.62, 0.62)]),
+    (0.56, [(-0.52, -0.52), (0.52, -0.52), (0.52, 0.52), (-0.52, 0.52)])
+  ]) | bevel("vertical", 0.02)
+)
+pedestal_cap = stone_dark(
+  loft([
+    (0.56, [(-0.56, -0.56), (0.56, -0.56), (0.56, 0.56), (-0.56, 0.56)]),
+    (0.70, [(-0.58, -0.58), (0.58, -0.58), (0.58, 0.58), (-0.58, 0.58)])
+  ]) | bevel("top_rim", 0.03)
+)
+
+# Subtle moss accents on pedestal corners
+moss_patch_1 = moss(box(0.22, 0.16, 0.08, at=(-0.44, -0.50, 0.18)) | bevel("all", 0.02))
+moss_patch_2 = moss(box(0.18, 0.14, 0.06, at=(0.36, -0.46, 0.69)) | bevel("all", 0.015))
+
+# 2. Chiseled Hawk Torso (angled upright)
+torso = stone(
+  loft([
+    (0.00, [(-0.28, -0.20), (0.28, -0.20), (0.34, 0.12), (0.20, 0.34), (-0.20, 0.34), (-0.34, 0.12)]),
+    (0.55, [(-0.34, -0.34), (0.34, -0.34), (0.40, 0.08), (0.24, 0.36), (-0.24, 0.36), (-0.40, 0.08)]),
+    (1.10, [(-0.28, -0.30), (0.28, -0.30), (0.32, 0.06), (0.20, 0.28), (-0.20, 0.28), (-0.32, 0.06)]),
+    (1.38, [(-0.20, -0.22), (0.20, -0.22), (0.22, 0.04), (0.14, 0.20), (-0.14, 0.20), (-0.22, 0.04)])
+  ])
+  | rot(-8, 0, 0)
+  | move(0, 0.04, 0.80)
+)
+
+# 3. Layered V-Shaped Stone Chest Feathers
+chest_feather_1 = stone_dark(box(0.26, 0.14, 0.28) | bevel("all", 0.02) | rot(-14, 0, 0) | move(0, -0.23, 1.72))
+chest_feather_2 = stone(box(0.32, 0.16, 0.32) | bevel("all", 0.02) | rot(-10, 0, 0) | move(0, -0.27, 1.44))
+chest_feather_3 = stone_dark(box(0.28, 0.14, 0.30) | bevel("all", 0.02) | rot(-6, 0, 0) | move(0, -0.26, 1.16))
+chest_feather_4 = stone(box(0.22, 0.12, 0.24) | bevel("all", 0.02) | rot(-4, 0, 0) | move(0, -0.22, 0.94))
+
+# 4. Sculpted Folded Wings + Spiral Shoulder Reliefs (tucked vertically along flanks)
+wing_l = stone(
+  extrude2d([(-0.22, 0.45), (0.28, 0.32), (0.34, -0.35), (0.16, -0.78), (-0.12, -0.60), (-0.26, 0.05)], -0.11, 0.11)
+  | bevel("all", 0.025)
+  | rot(-65, 90, 0)
+  | move(-0.35, 0.16, 1.32)
+)
+wing_r = stone(
+  extrude2d([(-0.22, 0.45), (0.28, 0.32), (0.34, -0.35), (0.16, -0.78), (-0.12, -0.60), (-0.26, 0.05)], -0.11, 0.11)
+  | bevel("all", 0.025)
+  | rot(-65, -90, 0)
+  | move(0.35, 0.16, 1.32)
+)
+
+# Spiral / Volute Relief Plates on Shoulders
+shoulder_spiral_l = stone_dark(
+  arc_tube(center=(0, 0, 0), rx=0.14, rz=0.14, start=-40, end=230, r=0.045)
+  | rot(0, 0, 90)
+  | move(-0.46, 0.06, 1.56)
+)
+shoulder_spiral_r = stone_dark(
+  arc_tube(center=(0, 0, 0), rx=0.14, rz=0.14, start=-40, end=230, r=0.045)
+  | rot(0, 0, -90)
+  | move(0.46, 0.06, 1.56)
+)
+
+# 5. Layered Tail Feathers (angled down behind pedestal)
+tail_center = stone_dark(box(0.16, 0.12, 0.85) | bevel("all", 0.02) | rot(-32, 0, 0) | move(0, 0.48, 0.62))
+tail_l = stone(box(0.14, 0.10, 0.78) | bevel("all", 0.02) | rot(-34, 0, -12) | move(-0.16, 0.45, 0.64))
+tail_r = stone(box(0.14, 0.10, 0.78) | bevel("all", 0.02) | rot(-34, 0, 12) | move(0.16, 0.45, 0.64))
+
+# 6. Angular Head, Brow Ridges, Eyes & Hooked Beak
+head_block = stone(
+  loft([
+    (0.00, [(-0.22, -0.20), (0.22, -0.20), (0.24, 0.14), (0.14, 0.28), (-0.14, 0.28), (-0.24, 0.14)]),
+    (0.28, [(-0.20, -0.22), (0.20, -0.22), (0.20, 0.10), (0.10, 0.24), (-0.10, 0.24), (-0.20, 0.10)]),
+    (0.42, [(-0.12, -0.14), (0.12, -0.14), (0.12, 0.08), (-0.12, 0.08)])
+  ])
+  | move(0, -0.04, 2.08)
+)
+brow_l = stone_dark(box(0.14, 0.18, 0.08) | bevel("all", 0.015) | rot(10, -18, 0) | move(-0.14, -0.16, 2.38))
+brow_r = stone_dark(box(0.14, 0.18, 0.08) | bevel("all", 0.015) | rot(10, 18, 0) | move(0.14, -0.16, 2.38))
+crest_back = stone_dark(box(0.24, 0.22, 0.12) | bevel("all", 0.02) | rot(-28, 0, 0) | move(0, 0.18, 2.34))
+
+eye_l = stone_dark(sphere(0.065, segs=12, rings=8) | move(-0.15, -0.18, 2.28))
+eye_r = stone_dark(sphere(0.065, segs=12, rings=8) | move(0.15, -0.18, 2.28))
+
+beak_upper = stone_dark(
+  loft([
+    (0.00, [(-0.10, 0.00), (0.10, 0.00), (0.08, -0.22), (-0.08, -0.22)]),
+    (0.16, [(-0.06, 0.00), (0.06, 0.00), (0.02, -0.26), (-0.02, -0.26)])
+  ])
+  | rot(12, 0, 0)
+  | move(0, -0.18, 2.20)
+)
+beak_hook = stone_dark(cone(0.055, 0.01, 0.16, segs=8) | rot(165, 0, 0) | move(0, -0.40, 2.15))
+
+# 7. Legs & 3-Toed Stone Talons gripping Pedestal
+leg_l = stone(box(0.18, 0.20, 0.30) | bevel("all", 0.025) | move(-0.20, -0.16, 0.85))
+leg_r = stone(box(0.18, 0.20, 0.30) | bevel("all", 0.025) | move(0.20, -0.16, 0.85))
+
+talons_l = stone_dark(
+  cyl(0.038, 0.22, segs=8, axis=y, at=[(-0.26, -0.32, 0.74), (-0.20, -0.34, 0.74), (-0.14, -0.32, 0.74)])
+)
+talons_r = stone_dark(
+  cyl(0.038, 0.22, segs=8, axis=y, at=[(0.14, -0.32, 0.74), (0.20, -0.34, 0.74), (0.26, -0.32, 0.74)])
+)

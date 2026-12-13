@@ -1,0 +1,38 @@
+# Tascam Cyber Recorder — Flush OLED hood, speaker dot matrix, USB ports & carabiner
+def cyber_red(p) = p | mat("cyber_red", color=(0.82, 0.08, 0.10), metallic=0.45, roughness=0.32)
+def matte_black(p) = p | mat("matte_black", color=(0.12, 0.13, 0.15), metallic=0.35, roughness=0.58)
+def brushed_steel(p) = p | mat("brushed_steel", color=(0.68, 0.70, 0.72), metallic=0.88, roughness=0.26)
+def bronze_trim(p) = p | mat("bronze_trim", color=(0.56, 0.48, 0.36), metallic=0.70, roughness=0.38)
+def oled_amber(p) = p | mat("oled_amber", color=(0.94, 0.58, 0.20), metallic=0.05, roughness=0.22, emissive=(0.94, 0.54, 0.16), emissive_strength=1.4)
+def usb_orange(p) = p | mat("usb_orange", color=(0.95, 0.35, 0.10), metallic=0.1, roughness=0.4)
+
+# Main Matte-Black Chassis + Side USB Ports
+body_black = matte_black(box(0.34, 0.88, 1.56, at=(0, 0, 0.80)) | bevel("all", 0.03))
+usb_1 = usb_orange(box(0.04, 0.08, 0.14, at=(-0.02, -0.44, 0.34)))
+usb_2 = usb_orange(box(0.04, 0.08, 0.14, at=(-0.02, -0.44, 0.16)))
+
+# Angular Crimson-Red Armor Plate
+red_plate = cyber_red(
+  loft([
+    (0.14, [(-0.08, 0.34), (0.20, 0.34), (0.20, -0.22), (-0.08, -0.22)]),
+    (0.32, [(-0.08, 0.38), (0.21, 0.38), (0.21, -0.34), (-0.08, -0.34)]),
+    (1.26, [(-0.08, 0.38), (0.21, 0.38), (0.21, -0.34), (-0.08, -0.34)])
+  ]) | bevel("all", 0.02)
+)
+
+# Flush Top Tilted OLED Display Module
+oled_hood = matte_black(box(0.36, 0.72, 0.30) | bevel("all", 0.03) | rot(0, -14, 0) | move(0.0, -0.04, 1.66))
+oled_screen = oled_amber(box(0.04, 0.60, 0.18) | rot(0, -14, 0) | move(0.16, -0.04, 1.66))
+
+# Top-Right Brushed Steel Rotary Dial
+rotary_dial = brushed_steel(cyl(0.14, 0.14, segs=24, axis=x, at=(0.18, 0.24, 1.24)) | bevel("outer_rim", 0.02))
+
+# Top-Right Carabiner Clip & Bronze Mount
+carabiner_mount = bronze_trim(box(0.24, 0.22, 0.26, at=(0, 0.34, 1.62)) | bevel("all", 0.02))
+carabiner_loop = brushed_steel(torus(0.18, 0.032, segs=20, rings=10) | rot(90, 0, 0) | move(0, 0.44, 1.76))
+
+# Lower Cross-Wheel + 3 Transport Buttons + Hex Screws + Speaker Dots
+cross_wheel = bronze_trim(cyl(0.085, 0.06, segs=16, axis=x, at=(0.20, -0.18, 0.44)) | bevel("outer_rim", 0.01))
+media_btns = brushed_steel(box(0.05, 0.10, 0.10, at=[(0.20, -0.04 + i * 0.12, 0.36 - i * 0.06) for i in range(3)]) | bevel("all", 0.01))
+hex_screws = brushed_steel(cyl(0.028, 0.04, segs=6, axis=x, at=[(0.215, 0.24, 1.06), (0.215, -0.22, 0.72), (0.215, 0.24, 0.44)]))
+speaker_dots = brushed_steel(cyl(0.014, 0.03, segs=8, axis=x, at=[(0.175, -0.34 + (i % 4) * 0.05, 0.14 + floor(i / 4) * 0.05) for i in range(12)]))

@@ -1,0 +1,10 @@
+# Rust build artifacts (rebuilt locally via cargo)
+target/
+*/target/
+**/target/
+*.exe
+*.pdb
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db

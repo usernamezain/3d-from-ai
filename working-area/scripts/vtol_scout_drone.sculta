@@ -1,0 +1,83 @@
+# VTOL Scout Drone (6-View Technical Sheet)
+# Zero-gap fuselage, twin 10-blade ducted rotors, dual-optic nose, gold brackets, rear thruster & 4 fins
+
+def teal(p) = p | mat("teal_hull", color=(0.27, 0.54, 0.49), metallic=0.22, roughness=0.45)
+def dark_steel(p) = p | mat("dark_steel", color=(0.20, 0.23, 0.26), metallic=0.72, roughness=0.42)
+def gunmetal(p) = p | mat("gunmetal", color=(0.33, 0.37, 0.40), metallic=0.65, roughness=0.46)
+def gold_trim(p) = p | mat("gold_trim", color=(0.84, 0.69, 0.27), metallic=0.45, roughness=0.38)
+def optic_blue(p) = p | mat("optic_blue", color=(0.38, 0.78, 1.0), metallic=0.05, roughness=0.15, emissive=(0.32, 0.72, 1.0), emissive_strength=1.9)
+def cable_red(p) = p | mat("cable_red", color=(0.68, 0.26, 0.20), metallic=0.2, roughness=0.55)
+
+# ============================================================================
+# 1. CENTRAL FUSELAGE HULL (Z = 0.28 .. 1.04)
+# ============================================================================
+fuselage = teal(
+  loft([
+    (-0.78, [(-0.18, 0.34), (0.18, 0.34), (0.24, 0.50), (0.20, 0.84), (-0.20, 0.84), (-0.24, 0.50)]),
+    (-0.32, [(-0.28, 0.26), (0.28, 0.26), (0.34, 0.54), (0.26, 0.94), (-0.26, 0.94), (-0.34, 0.54)]),
+    (0.32,  [(-0.28, 0.26), (0.28, 0.26), (0.34, 0.54), (0.26, 0.94), (-0.26, 0.94), (-0.34, 0.54)]),
+    (0.76,  [(-0.18, 0.34), (0.18, 0.34), (0.24, 0.52), (0.18, 0.86), (-0.18, 0.86), (-0.24, 0.52)])
+  ]) | rot(90, 0, 0) | bevel("all", 0.04)
+)
+
+# Top Raised Sensor Pod, Front Pod Lens, Dorsal Antenna & Intake Vents
+top_pod = teal(box(0.26, 0.34, 0.16, at=(0, -0.34, 0.98)) | bevel("all", 0.03))
+pod_lens = optic_blue(cyl(0.032, 0.04, segs=12, axis=y, at=(0, -0.51, 0.99)))
+dorsal_antenna = dark_steel(cyl(0.018, 0.26, segs=10, at=(0, -0.26, 1.16)))
+top_vents_l = dark_steel(box(0.06, 0.18, 0.03, at=(-0.14, 0.08, 0.94)) | bevel("all", 0.008))
+top_vents_r = dark_steel(box(0.06, 0.18, 0.03, at=(0.14, 0.08, 0.94)) | bevel("all", 0.008))
+
+# ============================================================================
+# 2. FRONT DUAL-OPTIC CAMERA MODULE (-Y Nose)
+# ============================================================================
+cam_housing = dark_steel(box(0.28, 0.14, 0.44, at=(0, -0.76, 0.58)) | bevel("all", 0.03))
+cam_upper = optic_blue(box(0.14, 0.05, 0.16, at=(0, -0.82, 0.67)) | bevel("all", 0.025))
+cam_lower = optic_blue(cyl(0.065, 0.05, segs=18, axis=y, at=(0, -0.82, 0.48)))
+
+# ============================================================================
+# 3. GOLD-YELLOW SIDE ARMOR BRACKETS & UTILITY BOXES + BELLY HATCH
+# ============================================================================
+gold_rail_l = gold_trim(box(0.08, 0.72, 0.12, at=(-0.33, -0.02, 0.44)) | bevel("all", 0.015))
+gold_rail_r = gold_trim(box(0.08, 0.72, 0.12, at=(0.33, -0.02, 0.44)) | bevel("all", 0.015))
+gold_strap_f = gold_trim(box(0.68, 0.12, 0.10, at=(0, -0.28, 0.30)) | bevel("all", 0.015))
+gold_strap_b = gold_trim(box(0.68, 0.12, 0.10, at=(0, 0.28, 0.30)) | bevel("all", 0.015))
+side_box_l = dark_steel(box(0.09, 0.18, 0.22, at=(-0.34, -0.20, 0.48)) | bevel("all", 0.015))
+side_box_r = dark_steel(box(0.09, 0.18, 0.22, at=(0.34, -0.20, 0.48)) | bevel("all", 0.015))
+belly_hatch = gunmetal(box(0.28, 0.52, 0.06, at=(0, 0.02, 0.25)) | bevel("all", 0.015))
+
+# ============================================================================
+# 4. REAR ENGINE BAY, RADIATOR GRILLE, CABLES & MAIN THRUSTER (+Y Tail)
+# ============================================================================
+rear_bay = dark_steel(box(0.32, 0.12, 0.48, at=(0, 0.74, 0.58)) | bevel("all", 0.025))
+rear_grille = gunmetal(box(0.22, 0.04, 0.025, at=[(0, 0.79, 0.70 + i * 0.04) for i in range(3)]))
+rear_cables = cable_red(
+  tube([(-0.10, 0.76, 0.64), (-0.15, 0.82, 0.56), (-0.08, 0.78, 0.48)], r=0.016)
+  | add(tube([(0.10, 0.76, 0.64), (0.15, 0.82, 0.56), (0.08, 0.78, 0.48)], r=0.016))
+)
+rear_thruster = gunmetal(cone(0.14, 0.10, 0.16, segs=20) | rot(-90, 0, 0) | move(0, 0.82, 0.42))
+rear_core = optic_blue(cyl(0.075, 0.04, segs=16, axis=y, at=(0, 0.88, 0.42)))
+
+# ============================================================================
+# 5. TWIN DUCTED ROTOR NACELLES (Left & Right, 10 Blades Each, Zero-Gap Pylons)
+# ============================================================================
+def make_rotor(cx) = (
+  teal(pipe(0.42, 0.34, 0.14, segs=28) | move(cx, 0.04, 0.74))
+  | add(dark_steel(pipe(0.41, 0.35, 0.05, segs=28) | move(cx, 0.04, 0.66)))
+  | add(gunmetal(cyl(0.11, 0.14, segs=18, at=(cx, 0.04, 0.74))))
+  | add(optic_blue(cone(0.09, 0.03, 0.06, segs=16) | rot(180, 0, 0) | move(cx, 0.04, 0.64)))
+  | add(gunmetal(box(0.24, 0.05, 0.03) | rot(18, 0, 0) | move(0.22, 0, 0) | radial(10, r=0.0) | move(cx, 0.04, 0.74)))
+)
+
+pylon_l = teal(box(0.32, 0.28, 0.14, at=(-0.42, 0.04, 0.74)) | bevel("all", 0.02))
+pylon_r = teal(box(0.32, 0.28, 0.14, at=(0.42, 0.04, 0.74)) | bevel("all", 0.02))
+rotor_l = make_rotor(-0.74)
+rotor_r = make_rotor(0.74)
+
+# ============================================================================
+# 6. 4 ANGLED STABILIZER FINS & LANDING SKIDS
+# ============================================================================
+vtail_l = teal(box(0.38, 0.16, 0.05) | bevel("all", 0.012) | rot(0, 38, -22) | move(-0.34, 0.56, 0.96))
+vtail_r = teal(box(0.38, 0.16, 0.05) | bevel("all", 0.012) | rot(0, -38, 22) | move(0.34, 0.56, 0.96))
+
+skid_l = teal(box(0.42, 0.14, 0.05) | bevel("all", 0.012) | rot(0, -34, 18) | move(-0.36, 0.34, 0.18))
+skid_r = teal(box(0.42, 0.14, 0.05) | bevel("all", 0.012) | rot(0, 34, -18) | move(0.36, 0.34, 0.18))

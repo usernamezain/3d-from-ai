@@ -1,0 +1,67 @@
+# Telemart Mascot Bot — Zero-gap articulated joints & full turnaround details
+def white(p) = p | mat("gloss_white", color=(0.94, 0.95, 0.96), metallic=0.10, roughness=0.25)
+def lime(p) = p | mat("lime_green", color=(0.68, 0.89, 0.12), metallic=0.08, roughness=0.28)
+def dark_eye(p) = p | mat("dark_eye", color=(0.07, 0.08, 0.09), metallic=0.1, roughness=0.22)
+def joint(p) = p | mat("dark_joint", color=(0.15, 0.16, 0.18), metallic=0.5, roughness=0.40)
+
+# Feet & Legs (overlapping sockets — zero gap)
+foot_l = white(sphere(0.16, segs=20, rings=12) | scale(0.95, 1.35, 0.55) | move(-0.22, -0.04, 0.06))
+foot_r = white(sphere(0.16, segs=20, rings=12) | scale(0.95, 1.35, 0.55) | move(0.22, -0.04, 0.06))
+sole_l = joint(cyl(0.15, 0.03, segs=20, at=(-0.22, -0.04, 0.015)) | scale(0.95, 1.35, 1.0))
+sole_r = joint(cyl(0.15, 0.03, segs=20, at=(0.22, -0.04, 0.015)) | scale(0.95, 1.35, 1.0))
+shin_l = white(cone(0.145, 0.10, 0.28, segs=20) | move(-0.22, 0.0, 0.22))
+shin_r = white(cone(0.145, 0.10, 0.28, segs=20) | move(0.22, 0.0, 0.22))
+knee_l = white(sphere(0.095, segs=16, rings=10) | move(-0.22, 0.0, 0.36))
+knee_r = white(sphere(0.095, segs=16, rings=10) | move(0.22, 0.0, 0.36))
+thigh_l = joint(tube([(-0.22, 0.0, 0.36), (-0.15, 0.0, 0.56)], r=0.048))
+thigh_r = joint(tube([(0.22, 0.0, 0.36), (0.15, 0.0, 0.56)], r=0.048))
+
+# Smooth Rounded Egg Torso + Lime Waist Belt + Chest Button
+torso_top = white(sphere(0.32, segs=28, rings=18) | scale(1.0, 0.94, 1.12) | move(0, 0, 0.80))
+waist_belt = lime(cyl(0.324, 0.075, segs=28, at=(0, 0, 0.69)))
+chest_ring = lime(cyl(0.09, 0.05, segs=20, axis=y, at=(0, -0.29, 0.86)) | bevel("outer_rim", 0.015))
+chest_btn = lime(sphere(0.06, segs=16, rings=10) | move(0, -0.31, 0.86))
+
+# Continuous Articulated Arms (Shoulder -> Tube -> Elbow -> Forearm -> Lime Cuff -> 3-Fingered Hand)
+shoulder_l = white(sphere(0.10, segs=16, rings=10) | move(-0.31, 0, 0.94))
+shoulder_r = white(sphere(0.10, segs=16, rings=10) | move(0.31, 0, 0.94))
+upper_arm_l = joint(tube([(-0.31, 0, 0.94), (-0.45, 0, 0.78)], r=0.045))
+upper_arm_r = joint(tube([(0.31, 0, 0.94), (0.45, 0, 0.78)], r=0.045))
+elbow_l = joint(sphere(0.055, segs=14, rings=10) | move(-0.45, 0, 0.78))
+elbow_r = joint(sphere(0.055, segs=14, rings=10) | move(0.45, 0, 0.78))
+
+forearm_l = white(cone(0.11, 0.07, 0.24, segs=20) | rot(0, -22, 0) | move(-0.50, 0, 0.67))
+forearm_r = white(cone(0.11, 0.07, 0.24, segs=20) | rot(0, 22, 0) | move(0.50, 0, 0.67))
+cuff_l = lime(cyl(0.115, 0.06, segs=20) | rot(0, -22, 0) | move(-0.55, 0, 0.56))
+cuff_r = lime(cyl(0.115, 0.06, segs=20) | rot(0, 22, 0) | move(0.55, 0, 0.56))
+
+# Palm + 3 Curved Fingers (Thumb + Index + Middle)
+palm_l = white(sphere(0.085, segs=16, rings=10) | scale(0.85, 0.75, 1.1) | move(-0.57, 0, 0.48))
+palm_r = white(sphere(0.085, segs=16, rings=10) | scale(0.85, 0.75, 1.1) | move(0.57, 0, 0.48))
+fingers_l = white(
+  tube([(-0.52, -0.03, 0.46), (-0.49, -0.04, 0.39)], r=0.024)
+  | add(tube([(-0.57, -0.02, 0.43), (-0.56, -0.02, 0.35)], r=0.024))
+  | add(tube([(-0.61, 0.02, 0.44), (-0.60, 0.02, 0.36)], r=0.024))
+)
+fingers_r = white(
+  tube([(0.52, -0.03, 0.46), (0.49, -0.04, 0.39)], r=0.024)
+  | add(tube([(0.57, -0.02, 0.43), (0.56, -0.02, 0.35)], r=0.024))
+  | add(tube([(0.61, 0.02, 0.44), (0.60, 0.02, 0.36)], r=0.024))
+)
+
+# Neck & Rounded-Cube Head + Lime Mohawk + Ear-Pods + Pixelated Eyes
+neck = joint(cyl(0.10, 0.16, segs=16, at=(0, 0, 1.14)))
+head_shell = white(box(0.84, 0.64, 0.68, at=(0, 0, 1.48)) | bevel("all", 0.14))
+head_screen = lime(box(0.58, 0.12, 0.46, at=(0, -0.28, 1.48)) | bevel("all", 0.06))
+eye_l = dark_eye(box(0.07, 0.03, 0.14, at=(-0.11, -0.34, 1.49)))
+eye_r = dark_eye(box(0.07, 0.03, 0.14, at=(0.11, -0.34, 1.49)))
+mohawk = lime(
+  loft([
+    (1.80, [(-0.11, -0.22), (0.11, -0.22), (0.11, 0.18), (-0.11, 0.18)]),
+    (1.92, [(-0.09, -0.25), (0.09, -0.25), (0.09, 0.14), (-0.09, 0.14)])
+  ]) | bevel("top_rim", 0.03)
+)
+ear_base_l = lime(cyl(0.16, 0.10, segs=22, axis=x, at=(-0.43, 0, 1.48)) | bevel("outer_rim", 0.03))
+ear_cap_l = lime(cyl(0.11, 0.06, segs=20, axis=x, at=(-0.47, 0, 1.48)) | bevel("outer_rim", 0.02))
+ear_base_r = lime(cyl(0.16, 0.10, segs=22, axis=x, at=(0.43, 0, 1.48)) | bevel("outer_rim", 0.03))
+ear_cap_r = lime(cyl(0.11, 0.06, segs=20, axis=x, at=(0.47, 0, 1.48)) | bevel("outer_rim", 0.02))
