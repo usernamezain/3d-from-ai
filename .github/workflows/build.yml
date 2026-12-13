@@ -1,0 +1,63 @@
+name: Build MiniBlender & Sculta
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Linux GUI dependencies (Ubuntu)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libssl-dev libgtk-3-dev
+
+      - name: Build Sculta CLI
+        working-directory: working-area/forma
+        run: cargo build --release -p sculta-cli
+
+      - name: Build MiniBlender
+        working-directory: mini-blender
+        run: cargo build --release
+
+      - name: Upload Sculta binary (Windows)
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sculta-windows
+          path: working-area/forma/target/release/sculta.exe
+
+      - name: Upload MiniBlender binary (Windows)
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mini-blender-windows
+          path: mini-blender/target/release/mini-blender.exe
+
+      - name: Upload Sculta binary (Linux)
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sculta-linux
+          path: working-area/forma/target/release/sculta
+
+      - name: Upload MiniBlender binary (Linux)
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mini-blender-linux
+          path: mini-blender/target/release/mini-blender

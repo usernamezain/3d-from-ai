@@ -16,6 +16,8 @@ Read this first whenever operating in this repository (`https://github.com/usern
 | **Generated Outputs** | `output models/<model_name>/` (`.glb`, `.obj`, `_preview.png`, `_blueprint.svg`, `detailed-blueprint.svg`, `blueprint_svg/`) |
 | **Saved MiniBlender Projects** | `mini blender models/` |
 | **Showcase Gallery** | `showcase/` |
+| **Poster & Branding** | `assets/poster.jpg` |
+| **CI Build Workflow** | `.github/workflows/build.yml` |
 | **Config & Library** | `library.json`, `mini-blender-config.json` |
 
 ---

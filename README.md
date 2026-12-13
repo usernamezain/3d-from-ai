@@ -1,3 +1,5 @@
+![MiniBlender + Sculta Studio Poster](assets/poster.jpg)
+
 # MiniBlender + Sculta — AI-Driven 3D CAD & Model Studio
 
 A lightweight, self-contained 3D modeling and viewing workspace combining:
@@ -11,6 +13,8 @@ A lightweight, self-contained 3D modeling and viewing workspace combining:
 ```text
 .
 ├── .agents/                    # AI Agent guides, workflows & Sculta quickref shortcuts
+├── .github/workflows/          # GitHub Actions CI build (Windows & Linux binaries)
+├── assets/                     # Repository poster & visual branding assets
 ├── mini-blender/               # Rust MiniBlender desktop application source
 ├── working-area/
 │   ├── forma/                  # Upgraded Sculta CAD/CSG engine (Rust workspace)
@@ -121,9 +125,11 @@ You are setting up and operating the **MiniBlender + Sculta 3D Studio** reposito
    - **If Rust/Cargo is NOT installed**, STOP and ask me this single decision question:
      > "Rust/Cargo is not installed on this system.
      > - **Option A — Install Rust locally (`rustup`)**: Requires ~2.0–2.5 GB of free disk space (toolchain + Cargo build cache) and 4 GB+ RAM recommended.
-     > - **Option B — Proceed with GitHub Actions**: Build release binaries in the cloud with zero local disk/RAM build overhead.
+     > - **Option B — Proceed with GitHub Actions**: Use `.github/workflows/build.yml` to build `sculta` and `mini-blender` in the cloud with zero local disk/RAM build overhead.
      > Do we have to install Rust locally, or do we need to proceed in GitHub Actions?"
-   - Wait for my answer before installing Rust or configuring CI.
+   - Wait for my answer:
+     - If **Option A**: install `rustup` and proceed to Step 4.
+     - If **Option B**: trigger/inspect `.github/workflows/build.yml` on GitHub Actions (`gh workflow run build.yml` if `gh` is available, or guide me to the Actions tab to download the `sculta-*` and `mini-blender-*` artifacts).
 
 4. **Autonomous Build & Verification** (when Rust is ready):
    - Detect OS & toolchains (`rustup toolchain list`):
