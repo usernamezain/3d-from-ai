@@ -57,6 +57,8 @@ A lightweight, self-contained 3D modeling and viewing workspace combining:
 | Sharp blades & cloth bands (`blade2d`, `wrap_band`, `ribbon`) | Working | Supports edge taper + 3D `tip_len` point taper |
 | Curves & edge cages (`curve_poly`, `fillet_poly`, `wireframe`) | Working | Smooth 2D edge curves & CSG-unioned 3D edge cages |
 | Diamond-knurl grips (`knurl_cyl`) | Working | Watertight diamond-weave cylindrical grips |
+| 3D Chipboards & Electronics (`pcb_board`, `ic_chip`, `pin_header`) | Working | Rounded PCBs with mounting holes, QFP IC packages & 2.54mm pin headers |
+| 3D Mechanical Assemblies (`flange`, `impeller`, `heatsink`, `motor_body`) | Working | Pumps, motors, washing stations, flanges, fins & shafts (`WT=ok NM=0`) |
 | Emissive PBR materials (`emissive`, `emissive_strength`) | Working | Rendered in `.glb` and `_preview.png` |
 | Procedural surface textures (`mat(..., pattern=...)`) | Working | Baked into `.glb` `baseColorTexture`; software PNG preview shows flat base color |
 | Detailed & per-part CAD blueprints (`--draw-detailed`, `--draw-parts`) | Working | Generates `detailed-blueprint.svg` + `blueprint_svg/` |

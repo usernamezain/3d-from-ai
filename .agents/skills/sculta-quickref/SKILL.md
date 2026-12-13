@@ -15,6 +15,15 @@ description: Quick reference for Sculta primitives, modifiers, materials, and CL
 - `knurl_cyl(r, h, segs=24, rings=16, depth=..., axis=)` — Watertight diamond-knurled cylinder
 - `text3d(text, size=, depth=)` — 3D extruded text
 
+## 3D Chipboard / PCB & Mechanical Primitives
+- `pcb_board(w, d, h=0.0016, corner_r=0.003, hole_r=0.0018)` — Rounded PCB with 4 drilled corner mounting holes
+- `ic_chip(w, d, h=0.0025, pins_x=6, pins_y=6)` — IC/QFP package with perimeter pin leads
+- `pin_header(cols=2, rows=8, pitch=0.00254, h=0.011)` — 2.54mm pitch header shroud + pin array
+- `flange(r_out, r_bore, thick=0.012, bolts=6, bolt_r=, bolt_ring=, axis=)` — Pipe/pump/motor flange with drilled bore & bolt circle
+- `impeller(r_out, r_hub, h, blades=6, blade_t=, axis=)` — Centrifugal pump / washing-station turbine impeller
+- `heatsink(w, d, base_h=0.004, fin_h=0.018, fins=7, fin_t=)` — Machined finned cooling heatsink
+- `motor_body(r=0.04, len=0.10, shaft_r=, shaft_len=, fins=10, axis=)` — Ribbed electric motor housing + bell + drive shaft
+
 ## Curve & Polygon Helpers
 - `curve_poly(pts, iter=2, closed=true)` — Chaikin smooth curve subdivision on 2D polygons
 - `fillet_poly(pts, r=0.05, segs=6, closed=true)` — Circular arc corner rounding

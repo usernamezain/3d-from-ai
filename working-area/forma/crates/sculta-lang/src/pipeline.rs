@@ -612,6 +612,13 @@ fn max_call_positional(name: &str) -> Option<usize> {
         "ribbon" => 4,
         "wrap_band" => 5,
         "knurl_cyl" => 5,
+        "pcb_board" => 5,
+        "ic_chip" => 5,
+        "pin_header" => 4,
+        "flange" => 6,
+        "impeller" => 5,
+        "heatsink" => 6,
+        "motor_body" => 5,
         "pipe" | "hollow_cyl" => 5,
         "loft" => 3,
         "sheet" => 3,
@@ -720,6 +727,13 @@ const CALL_NAMES: &[&str] = &[
     "ribbon",
     "wrap_band",
     "knurl_cyl",
+    "pcb_board",
+    "ic_chip",
+    "pin_header",
+    "flange",
+    "impeller",
+    "heatsink",
+    "motor_body",
     "pipe",
     "hollow_cyl",
     "loft",
@@ -949,6 +963,13 @@ fn allowed_call_kwargs(name: &str) -> Option<&'static [&'static str]> {
         "ribbon" => &["points", "pts", "width", "w", "thick", "t", "scale_end", "taper", "rot", "rotate", "at", "center", "z0"],
         "wrap_band" => &["rx", "ry", "width", "w", "thick", "t", "segs", "segments", "rot", "rotate", "at", "center", "z0"],
         "knurl_cyl" => &["r", "radius", "h", "height", "len", "length", "segs", "segments", "rings", "depth", "axis", "rot", "rotate", "at", "center", "z0"],
+        "pcb_board" => &["w", "width", "d", "depth", "h", "thick", "thickness", "corner_r", "r", "hole_r", "rot", "rotate", "at", "center", "z0"],
+        "ic_chip" => &["w", "width", "d", "depth", "h", "height", "pins_x", "pins_y", "rot", "rotate", "at", "center", "z0"],
+        "pin_header" => &["cols", "rows", "pitch", "h", "height", "rot", "rotate", "at", "center", "z0"],
+        "flange" => &["r_out", "ro", "outer", "r", "r_bore", "ri", "inner", "thick", "h", "bolts", "n", "bolt_r", "bolt_ring", "axis", "rot", "rotate", "at", "center", "z0"],
+        "impeller" => &["r_out", "ro", "r", "r_hub", "ri", "h", "height", "blades", "n", "blade_t", "axis", "rot", "rotate", "at", "center", "z0"],
+        "heatsink" => &["w", "width", "d", "depth", "base_h", "fin_h", "fins", "n", "fin_t", "rot", "rotate", "at", "center", "z0"],
+        "motor_body" => &["r", "radius", "len", "length", "h", "shaft_r", "shaft_len", "fins", "axis", "rot", "rotate", "at", "center", "z0"],
         "pipe" | "hollow_cyl" => &["r_out", "ro", "outer", "r", "r_in", "ri", "inner", "h", "height", "len", "length", "segs", "segments", "axis", "rot", "rotate", "at", "center", "z0"],
         "loft" => &["sections", "profiles", "segs", "segments", "thickness", "t", "wall", "align", "exact", "rot", "rotate", "at", "center", "z0"],
         "sheet" => &["rows", "grid", "points", "pts", "thickness", "t", "wall", "wrap_u", "closed", "rot", "rotate", "at", "center", "z0"],
@@ -3112,6 +3133,265 @@ impl<'a> Parser<'a> {
                 let top_fwd: Vec<usize> = grid[rings].iter().copied().collect();
                 m.add_face(top_fwd, op_id, Some("top"));
                 orient_along_axis(&mut m, kw.get("axis").or_else(|| pos.get(5)), &ctx)?;
+                m
+            }
+            "pcb_board" => {
+                let w = get_num_any(0, &["w", "width"], Some(0.08))?.max(1e-3);
+                let d = get_num_any(1, &["d", "depth"], Some(0.06))?.max(1e-3);
+                let h = get_num_any(2, &["h", "thick", "thickness"], Some(0.0016))?.max(1e-4);
+                let cr = get_num_any(3, &["corner_r", "r"], Some(0.003))?.clamp(0.0, w.min(d) * 0.25);
+                let hr = get_num_any(4, &["hole_r"], Some(0.0018))?.max(0.0);
+                let (hw, hd) = (w * 0.5, d * 0.5);
+                let outer = if cr > 1e-5 {
+                    let mut pts = Vec::with_capacity(20);
+                    let corners = [
+                        (hw - cr, hd - cr, 0.0),
+                        (-hw + cr, hd - cr, std::f64::consts::FRAC_PI_2),
+                        (-hw + cr, -hd + cr, std::f64::consts::PI),
+                        (hw - cr, -hd + cr, 3.0 * std::f64::consts::FRAC_PI_2),
+                    ];
+                    for (cx, cy, a0) in corners {
+                        for s in 0..=4 {
+                            let a = a0 + std::f64::consts::FRAC_PI_2 * (s as f64 / 4.0);
+                            pts.push((cx + cr * a.cos(), cy + cr * a.sin()));
+                        }
+                    }
+                    pts
+                } else {
+                    vec![(-hw, -hd), (hw, -hd), (hw, hd), (-hw, hd)]
+                };
+                if hr > 1e-5 && hr * 3.0 < w.min(d) * 0.4 {
+                    let inset = (cr.max(hr * 2.2)).min(w.min(d) * 0.25);
+                    let mut holes = Vec::with_capacity(4);
+                    for (hx, hy) in [
+                        (hw - inset, hd - inset),
+                        (-hw + inset, hd - inset),
+                        (-hw + inset, -hd + inset),
+                        (hw - inset, -hd + inset),
+                    ] {
+                        let mut ring = Vec::with_capacity(12);
+                        for k in 0..12 {
+                            let a = std::f64::consts::TAU * (k as f64 / 12.0);
+                            ring.push((hx + hr * a.cos(), hy + hr * a.sin()));
+                        }
+                        holes.push(ring);
+                    }
+                    sculta_core::curves::make_extrude_2d_with_holes(&outer, &holes, 0.0, h, op_id)
+                        .map_err(|e| format!("{ctx}: {e}"))?
+                } else {
+                    sculta_core::primitives::make_extrude_2d(&outer, 0.0, h, op_id)
+                        .map_err(|e| format!("{ctx}: {e}"))?
+                }
+            }
+            "ic_chip" => {
+                let w = get_num_any(0, &["w", "width"], Some(0.014))?.max(1e-3);
+                let d = get_num_any(1, &["d", "depth"], Some(0.014))?.max(1e-3);
+                let h = get_num_any(2, &["h", "height"], Some(0.0025))?.max(5e-4);
+                let px = whole_count(get_num_any(3, &["pins_x"], Some(6.0))?, &ctx)?.clamp(0, 32);
+                let py = whole_count(get_num_any(4, &["pins_y"], Some(6.0))?, &ctx)?.clamp(0, 32);
+                let mut body = sculta_core::primitives::make_box(w, d, h, op_id);
+                for v in &mut body.verts {
+                    v.z += h * 0.5;
+                }
+                let pin_w = (w.min(d) * 0.055).max(3e-4);
+                let pin_len = (w.min(d) * 0.16).max(8e-4);
+                let pin_h = (h * 0.42).max(3e-4);
+                if px > 0 {
+                    let span = w * 0.78;
+                    for i in 0..px {
+                        let x = if px == 1 { 0.0 } else { -span * 0.5 + span * (i as f64 / (px - 1) as f64) };
+                        for side in [-1.0f64, 1.0] {
+                            let mut pin = sculta_core::primitives::make_box(pin_w, pin_len, pin_h, op_id);
+                            let py_pos = side * (d * 0.5 + pin_len * 0.35);
+                            for v in &mut pin.verts {
+                                v.x += x;
+                                v.y += py_pos;
+                                v.z += pin_h * 0.5;
+                            }
+                            body = sculta_core::boolean::boolean_op(&body, &pin, BoolOp::Union, None, op_id)
+                                .map_err(|e| format!("{ctx}: {e}"))?;
+                        }
+                    }
+                }
+                if py > 0 {
+                    let span = d * 0.78;
+                    for i in 0..py {
+                        let y = if py == 1 { 0.0 } else { -span * 0.5 + span * (i as f64 / (py - 1) as f64) };
+                        for side in [-1.0f64, 1.0] {
+                            let mut pin = sculta_core::primitives::make_box(pin_len, pin_w, pin_h, op_id);
+                            let px_pos = side * (w * 0.5 + pin_len * 0.35);
+                            for v in &mut pin.verts {
+                                v.x += px_pos;
+                                v.y += y;
+                                v.z += pin_h * 0.5;
+                            }
+                            body = sculta_core::boolean::boolean_op(&body, &pin, BoolOp::Union, None, op_id)
+                                .map_err(|e| format!("{ctx}: {e}"))?;
+                        }
+                    }
+                }
+                body
+            }
+            "pin_header" => {
+                let cols = whole_count(get_num_any(0, &["cols"], Some(2.0))?, &ctx)?.clamp(1, 8);
+                let rows = whole_count(get_num_any(1, &["rows"], Some(8.0))?, &ctx)?.clamp(1, 32);
+                let pitch = get_num_any(2, &["pitch"], Some(0.00254))?.max(5e-4);
+                let h = get_num_any(3, &["h", "height"], Some(0.011))?.max(2e-3);
+                let base_h = (h * 0.25).max(1e-3);
+                let mut out = sculta_core::primitives::make_box(
+                    rows as f64 * pitch,
+                    cols as f64 * pitch,
+                    base_h,
+                    op_id,
+                );
+                for v in &mut out.verts {
+                    v.z += base_h * 0.5;
+                }
+                let pin_w = (pitch * 0.26).max(2e-4);
+                for r in 0..rows {
+                    let x = (r as f64 - (rows - 1) as f64 * 0.5) * pitch;
+                    for c in 0..cols {
+                        let y = (c as f64 - (cols - 1) as f64 * 0.5) * pitch;
+                        let mut pin = sculta_core::primitives::make_box(pin_w, pin_w, h, op_id);
+                        for v in &mut pin.verts {
+                            v.x += x;
+                            v.y += y;
+                            v.z += h * 0.5;
+                        }
+                        out = sculta_core::boolean::boolean_op(&out, &pin, BoolOp::Union, None, op_id)
+                            .map_err(|e| format!("{ctx}: {e}"))?;
+                    }
+                }
+                out
+            }
+            "flange" => {
+                let r_out = get_num_any(0, &["r_out", "ro", "outer", "r"], Some(0.06))?.max(2e-3);
+                let r_bore = get_num_any(1, &["r_bore", "ri", "inner"], Some(r_out * 0.45))?.clamp(0.0, r_out * 0.85);
+                let thick = get_num_any(2, &["thick", "h"], Some(0.012))?.max(1e-3);
+                let bolts = whole_count(get_num_any(3, &["bolts", "n"], Some(6.0))?, &ctx)?.clamp(0, 24);
+                let bolt_r = get_num_any(4, &["bolt_r"], Some((r_out - r_bore) * 0.14))?.max(0.0);
+                let bolt_ring = get_num_any(5, &["bolt_ring"], Some(0.5 * (r_out + r_bore)))?;
+                let mut outer = Vec::with_capacity(32);
+                for k in 0..32 {
+                    let a = std::f64::consts::TAU * (k as f64 / 32.0);
+                    outer.push((r_out * a.cos(), r_out * a.sin()));
+                }
+                let mut holes = Vec::new();
+                if r_bore > 1e-4 {
+                    let mut bore = Vec::with_capacity(24);
+                    for k in 0..24 {
+                        let a = std::f64::consts::TAU * (k as f64 / 24.0);
+                        bore.push((r_bore * a.cos(), r_bore * a.sin()));
+                    }
+                    holes.push(bore);
+                }
+                if bolts > 0 && bolt_r > 1e-4 && bolt_ring > r_bore + bolt_r && bolt_ring + bolt_r < r_out {
+                    for b in 0..bolts {
+                        let ba = std::f64::consts::TAU * (b as f64 / bolts as f64);
+                        let (bx, by) = (bolt_ring * ba.cos(), bolt_ring * ba.sin());
+                        let mut bh = Vec::with_capacity(12);
+                        for k in 0..12 {
+                            let a = std::f64::consts::TAU * (k as f64 / 12.0);
+                            bh.push((bx + bolt_r * a.cos(), by + bolt_r * a.sin()));
+                        }
+                        holes.push(bh);
+                    }
+                }
+                let mut m = if holes.is_empty() {
+                    sculta_core::primitives::make_extrude_2d(&outer, -thick * 0.5, thick * 0.5, op_id)
+                } else {
+                    sculta_core::curves::make_extrude_2d_with_holes(&outer, &holes, -thick * 0.5, thick * 0.5, op_id)
+                }
+                .map_err(|e| format!("{ctx}: {e}"))?;
+                orient_along_axis(&mut m, kw.get("axis"), &ctx)?;
+                m
+            }
+            "impeller" => {
+                let r_out = get_num_any(0, &["r_out", "ro", "r"], Some(0.055))?.max(3e-3);
+                let r_hub = get_num_any(1, &["r_hub", "ri"], Some(r_out * 0.30))?.clamp(1e-3, r_out * 0.8);
+                let h = get_num_any(2, &["h", "height"], Some(0.022))?.max(2e-3);
+                let blades = whole_count(get_num_any(3, &["blades", "n"], Some(6.0))?, &ctx)?.clamp(2, 24);
+                let blade_t = get_num_any(4, &["blade_t"], Some(r_out * 0.08))?.max(5e-4);
+                let mut m = sculta_core::primitives::make_cylinder(r_hub, h, 24, op_id);
+                let blen = (r_out - r_hub * 0.65).max(1e-3);
+                let r_mid = r_hub * 0.65 + blen * 0.5;
+                for i in 0..blades {
+                    let a = std::f64::consts::TAU * (i as f64 / blades as f64);
+                    let mut b = sculta_core::primitives::make_box(blen, blade_t, h * 0.86, op_id);
+                    let (ca, sa) = (a.cos(), a.sin());
+                    for v in &mut b.verts {
+                        let lx = v.x + r_mid;
+                        let ly = v.y;
+                        v.x = lx * ca - ly * sa;
+                        v.y = lx * sa + ly * ca;
+                    }
+                    m = sculta_core::boolean::boolean_op(&m, &b, BoolOp::Union, None, op_id)
+                        .map_err(|e| format!("{ctx}: {e}"))?;
+                }
+                orient_along_axis(&mut m, kw.get("axis"), &ctx)?;
+                m
+            }
+            "heatsink" => {
+                let w = get_num_any(0, &["w", "width"], Some(0.05))?.max(2e-3);
+                let d = get_num_any(1, &["d", "depth"], Some(0.05))?.max(2e-3);
+                let base_h = get_num_any(2, &["base_h"], Some(0.004))?.max(5e-4);
+                let fin_h = get_num_any(3, &["fin_h"], Some(0.018))?.max(1e-3);
+                let fins = whole_count(get_num_any(4, &["fins", "n"], Some(7.0))?, &ctx)?.clamp(2, 32);
+                let fin_t = get_num_any(5, &["fin_t"], Some((w / (fins as f64 * 2.2)).max(5e-4)))?;
+                let mut m = sculta_core::primitives::make_box(w, d, base_h, op_id);
+                for v in &mut m.verts {
+                    v.z += base_h * 0.5;
+                }
+                let span = (w - fin_t).max(1e-4);
+                for i in 0..fins {
+                    let x = -span * 0.5 + span * (i as f64 / (fins - 1) as f64);
+                    let mut fin = sculta_core::primitives::make_box(fin_t, d, fin_h, op_id);
+                    for v in &mut fin.verts {
+                        v.x += x;
+                        v.z += base_h * 0.8 + fin_h * 0.5;
+                    }
+                    m = sculta_core::boolean::boolean_op(&m, &fin, BoolOp::Union, None, op_id)
+                        .map_err(|e| format!("{ctx}: {e}"))?;
+                }
+                m
+            }
+            "motor_body" => {
+                let r = get_num_any(0, &["r", "radius"], Some(0.04))?.max(2e-3);
+                let len = get_num_any(1, &["len", "length", "h"], Some(0.10))?.max(5e-3);
+                let shaft_r = get_num_any(2, &["shaft_r"], Some(r * 0.20))?.clamp(5e-4, r * 0.6);
+                let shaft_len = get_num_any(3, &["shaft_len"], Some(len * 0.35))?.max(1e-3);
+                let fins = whole_count(get_num_any(4, &["fins"], Some(10.0))?, &ctx)?.clamp(0, 24);
+                let mut m = sculta_core::primitives::make_cylinder(r, len, 28, op_id);
+                let mut bell = sculta_core::primitives::make_cylinder(r * 0.72, len * 0.14, 24, op_id);
+                for v in &mut bell.verts {
+                    v.z += len * 0.5 + len * 0.05;
+                }
+                m = sculta_core::boolean::boolean_op(&m, &bell, BoolOp::Union, None, op_id)
+                    .map_err(|e| format!("{ctx}: {e}"))?;
+                let mut shaft = sculta_core::primitives::make_cylinder(shaft_r, shaft_len, 20, op_id);
+                for v in &mut shaft.verts {
+                    v.z += len * 0.5 + len * 0.10 + shaft_len * 0.5;
+                }
+                m = sculta_core::boolean::boolean_op(&m, &shaft, BoolOp::Union, None, op_id)
+                    .map_err(|e| format!("{ctx}: {e}"))?;
+                if fins > 0 {
+                    let fin_w = r * 2.16;
+                    let fin_t = (r * 0.09).max(5e-4);
+                    let fin_h = len * 0.68;
+                    for i in 0..fins {
+                        let a = std::f64::consts::PI * (i as f64 / fins as f64);
+                        let (ca, sa) = (a.cos(), a.sin());
+                        let mut f = sculta_core::primitives::make_box(fin_w, fin_t, fin_h, op_id);
+                        for v in &mut f.verts {
+                            let (lx, ly) = (v.x, v.y);
+                            v.x = lx * ca - ly * sa;
+                            v.y = lx * sa + ly * ca;
+                        }
+                        m = sculta_core::boolean::boolean_op(&m, &f, BoolOp::Union, None, op_id)
+                            .map_err(|e| format!("{ctx}: {e}"))?;
+                    }
+                }
+                orient_along_axis(&mut m, kw.get("axis"), &ctx)?;
                 m
             }
             "pipe" | "hollow_cyl" => {
